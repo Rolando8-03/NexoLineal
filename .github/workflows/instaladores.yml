@@ -127,6 +127,7 @@ jobs:
 
   release:
     needs: [windows, android]
+    if: ${{ always() && needs.windows.result == 'success' && !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -137,19 +138,29 @@ jobs:
           name: windows
           path: salida
       - uses: actions/download-artifact@v4
+        if: needs.android.result == 'success'
         with:
           name: android
           path: salida
       - name: Publicar ambos instaladores
         env:
           GH_TOKEN: ${{ github.token }}
+          ANDROID_RESULT: ${{ needs.android.result }}
         run: |
           version="v$(node -p 'require("./distribucion/package.json").version')"
+          instaladores=(salida/*.exe)
+          opciones=()
+          if [[ "$ANDROID_RESULT" == "success" ]]; then
+            instaladores+=(salida/*.apk)
+          else
+            version="$version-windows"
+            opciones+=(--prerelease)
+          fi
           if gh release view "$version" --json tagName --jq '.tagName' >/dev/null 2>&1; then
             echo "La versión $version ya está publicada."
             exit 0
           fi
-          (cd salida && sha256sum ./*.exe ./*.apk > SHA256SUMS.txt)
+          sha256sum "${instaladores[@]}" | sed 's|  salida/|  |' > salida/SHA256SUMS.txt
           cat > /tmp/nexolineal-release.md <<'EOF'
           NexoLineal incluye Planos, Taller 4K y Consola industrial. El motor matemático está incluido.
 
@@ -161,4 +172,7 @@ jobs:
           Android incluye un APK de instalación directa firmado para pruebas. La firma de prueba del ejecutor puede cambiar en próximas versiones.
           Los archivos SHA-256 permiten verificar la integridad de las descargas.
           EOF
-          gh release create "$version" --target "$GITHUB_SHA" --title "NexoLineal $version" --notes-file /tmp/nexolineal-release.md salida/*.exe salida/*.apk salida/SHA256SUMS.txt
+          if [[ "$ANDROID_RESULT" != "success" ]]; then
+            sed -i '/^Android incluye/c\Esta versión preliminar contiene solo el instalador de Windows. Android queda pendiente de verificación.' /tmp/nexolineal-release.md
+          fi
+          gh release create "$version" "${opciones[@]}" --target "$GITHUB_SHA" --title "NexoLineal $version" --notes-file /tmp/nexolineal-release.md "${instaladores[@]}" salida/SHA256SUMS.txt
