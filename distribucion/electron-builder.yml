@@ -1,0 +1,22 @@
+appId: ni.edu.nexolineal
+productName: NexoLineal
+directories:
+  output: salida
+files:
+  - windows.cjs
+  - package.json
+extraResources:
+  - from: web
+    to: web
+win:
+  icon: web/assets/icono.ico
+  target: nsis
+  signAndEditExecutable: false
+  artifactName: NexoLineal-${version}-Windows-x64-Setup.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: NexoLineal

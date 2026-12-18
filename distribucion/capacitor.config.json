@@ -1,0 +1,9 @@
+{
+  "appId": "ni.edu.nexolineal",
+  "appName": "NexoLineal",
+  "webDir": "web",
+  "loggingBehavior": "none",
+  "android": {
+    "allowMixedContent": false
+  }
+}

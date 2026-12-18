@@ -1,0 +1,15 @@
+{
+  "name": "nexolineal",
+  "version": "1.0.1",
+  "description": "NexoLineal con Planos, Taller 4K y Consola industrial para Windows y Android",
+  "author": "Rolando Mayorga",
+  "private": true,
+  "main": "windows.cjs",
+  "devDependencies": {
+    "@capacitor/android": "8.3.7",
+    "@capacitor/cli": "8.3.7",
+    "@capacitor/core": "8.3.7",
+    "electron": "42.11.18",
+    "electron-builder": "26.18.0"
+  }
+}

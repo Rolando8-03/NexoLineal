@@ -1,0 +1,109 @@
+name: Deploy static content to Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: |
+          python -m pip install -r requirements.txt playwright pymupdf
+          python -m playwright install --with-deps chromium
+      - name: Verify mathematics and browser reports
+        env:
+          NEXO_EVIDENCIAS: ${{ runner.temp }}/evidencias
+        run: |
+          python -B -m unittest pruebas pruebas_programa7 pruebas_programa8 pruebas_banco
+          python -B Programa8_Grupo4.py --sin-abrir --puerto 8123 &
+          servidor=$!
+          trap 'kill "$servidor"' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8123/api/status
+          python -B pruebas_web/recorrido.py
+          python -B pruebas_web/aceptacion.py
+          python -B pruebas_web/ayudas_limpieza.py
+          python -B -m pruebas_web.banco --pdf muestra --casos
+      - name: Prepare static calculator
+        run: |
+          mkdir -p _site/{python,modulos,teoremas}
+          cp index.html sw.js _site/
+          cp -r assets css js _site/
+          for carpeta in python modulos teoremas; do
+            cp "$carpeta"/*.py "_site/$carpeta/"
+          done
+      - name: Verify the static site with Pyodide
+        env:
+          NEXO_EVIDENCIAS: ${{ runner.temp }}/evidencias
+        run: |
+          python -m http.server 8124 --bind 127.0.0.1 --directory _site &
+          servidor=$!
+          trap 'kill "$servidor"' EXIT
+          curl --retry 10 --retry-connrefused -fsS -o /dev/null http://127.0.0.1:8124/
+          python -B pruebas_web/publicacion.py
+      - name: Save browser evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: informes-y-capturas
+          path: ${{ runner.temp }}/evidencias
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+
+  responsive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Verify all interfaces on mobile and desktop
+        env:
+          NEXO_EVIDENCIAS: ${{ runner.temp }}/interfaces
+        run: |
+          python -m http.server 8124 --bind 127.0.0.1 &
+          servidor=$!
+          trap 'kill "$servidor"' EXIT
+          curl --retry 10 --retry-connrefused -fsS -o /dev/null http://127.0.0.1:8124/
+          python -B pruebas_web/interfaces.py
+      - name: Save responsive browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: interfaces-escritorio-y-telefono
+          path: ${{ runner.temp }}/interfaces
+          if-no-files-found: ignore
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: [build, responsive]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
