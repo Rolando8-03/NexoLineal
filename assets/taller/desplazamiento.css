@@ -1,0 +1,20 @@
+html { overflow-x:hidden; overflow-y:auto; }
+body { height:auto; min-height:100dvh; overflow:visible; }
+#inicio { height:auto; }
+#inicio.sc-act--pinned { position:relative; }
+#portada-taller.sc-stage { position:sticky; top:0; height:100dvh; }
+.hero .intro { opacity:var(--intro-visible,1); transition:none; }
+#catalogo-modulos { opacity:var(--catalogo-visible,0); }
+#catalogo-modulos[inert] .catalogo-navegacion { pointer-events:none; }
+.hero .drawing { overflow:visible; }
+#workbench { transform-origin:center; }
+.fila-modulo { text-decoration:none; }
+@media (prefers-reduced-motion:reduce) {
+  #inicio { height:auto!important; }
+  #portada-taller, #portada-taller.sc-stage { position:relative; height:auto; min-height:100dvh; display:flex; flex-direction:column; }
+  #portada-taller .intro, #portada-taller.en-catalogo .intro { opacity:1; pointer-events:auto; padding:90px 6% 12px; margin:0; }
+  #portada-taller.en-catalogo .drawing { position:static; width:min(85%,760px); height:34dvh; transform:none; align-self:center; }
+  #catalogo-modulos { position:relative; opacity:1; padding:16px 6% 32px; }
+  #catalogo-modulos .catalogo-navegacion { position:static; }
+  #lista-modulos { overflow:visible; }
+}

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0b1d3a">
+    <title>NexoLineal · Calculadora de álgebra lineal</title>
+    <link rel="stylesheet" href="portada.css">
+    <link rel="stylesheet" href="modulos.css">
+    <link rel="stylesheet" href="desplazamiento.css">
+    <script defer src="cabezal-3d.js"></script>
+    <script defer src="geometria-portada.js"></script>
+    <script defer src="trazador.js"></script>
+    <script defer src="catalogo.js"></script>
+    <script defer src="scrollcraft.js"></script>
+    <script defer src="portada.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#titulo-modulos">Ir a los módulos</a>
+    <svg class="definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10" cy="10" r="6.5"/>
+            <path d="m15 15 6 6"/>
+          </g>
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/>
+          </g>
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>
+          </g>
+        </symbol>
+        <symbol id="i-keyboard" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1.3" y="5" width="21.4" height="14" rx="2"/>
+            <path d="M5 9h.4m3.6 0h.4m3.6 0h.4m3.6 0h.4M5 12h.4m3.6 0h.4m3.6 0h.4m3.6 0h.4M8 15h8"/>
+          </g>
+        </symbol>
+        <symbol id="i-history" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 9a9 9 0 1 1 .5 8m-1-13v5h5m4-2v6l4 2"/>
+          </g>
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m6 6 12 12M18 6 6 18"/>
+          </g>
+        </symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="2.8" d="M9 6v12m6-12v12"/>
+          </g>
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 5 11 7-11 7Z" fill="currentColor" stroke="none"/>
+          </g>
+        </symbol>
+        <symbol id="i-next" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 5 7 7-7 7"/>
+          </g>
+        </symbol>
+        <symbol id="i-back" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 5-7 7 7 7"/>
+          </g>
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h17m-6-6 6 6-6 6"/>
+          </g>
+        </symbol>
+        <symbol id="i-help" viewBox="0 0 24 24"><path d="M8 15c0-2-2-3-2-6a6 6 0 1 1 12 0c0 3-2 4-2 6zm0 3h8m-6 3h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+        <symbol id="i-interface" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M9 9v11" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+        <symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-modulos" viewBox="0 0 24 24"><path d="M3.5 3.5h7v7h-7zm10 0h7v7h-7zm-10 10h7v7h-7zm10 0h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/></symbol>
+      </defs>
+    </svg>
+    <header class="herramientas" aria-label="Herramientas">
+      <button type="button" id="find" class="icon-btn" title="Buscar un método" aria-label="Buscar un método" ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg></button>
+      <button type="button" id="theme" class="icon-btn" title="Cambiar tema" aria-label="Cambiar tema" ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sun"/></svg></button>
+      <button type="button" id="history" class="icon-btn" title="Historial" aria-label="Historial" ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-history"/></svg></button>
+      <button type="button" id="help" class="icon-btn" title="Ayuda" aria-label="Ayuda" ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-help"/></svg></button>
+      <button type="button" id="interface" class="icon-btn" title="Cambiar de interfaz" aria-label="Cambiar de interfaz" aria-haspopup="dialog" aria-controls="panel"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-interface"/></svg></button>
+    </header>
+    <main id="inicio" data-sc-act="pin" data-sc-span="1.72" data-sc-clip-map="travel" >
+
+        <section class="hero" id="portada-taller" data-sc-stage aria-labelledby="titulo">
+          <div class="drawing">
+            <svg id="workbench" viewBox="135 45 1055 755" aria-hidden="true">
+  <defs>
+    <linearGradient id="rig-plateado" x2=".82" y2="1">
+      <stop stop-color="#bec9ce"/><stop offset=".38" stop-color="#9aabb7"/><stop offset=".71" stop-color="#5f7787"/><stop offset="1" stop-color="#a5b7c1"/>
+    </linearGradient>
+    <linearGradient id="rig-canto" x2=".95" y2=".46">
+      <stop stop-color="#4a6171"/><stop offset=".22" stop-color="#a7b9c3"/><stop offset=".57" stop-color="#405b70"/><stop offset="1" stop-color="#182d43"/>
+    </linearGradient>
+    <linearGradient id="rig-lateral" x2=".35" y2="1">
+      <stop stop-color="#8ba6b6"/><stop offset=".29" stop-color="#2d4c62"/><stop offset="1" stop-color="#132333"/>
+    </linearGradient>
+    <linearGradient id="rig-cobalto" x2="0" y2=".97">
+      <stop stop-color="#5aa5d8"/><stop offset=".38" stop-color="#27628e"/><stop offset=".78" stop-color="#174664"/><stop offset="1" stop-color="#0d2339"/>
+    </linearGradient>
+    <linearGradient id="rig-azul-luz" x2=".8" y2="1">
+      <stop stop-color="#a1d2ef"/><stop offset=".17" stop-color="#5d9bc4"/><stop offset=".49" stop-color="#2d6d99"/><stop offset=".72" stop-color="#598aac"/><stop offset="1" stop-color="#123951"/>
+    </linearGradient>
+    <linearGradient id="rig-azul-inset" x2=".55" y2="1">
+      <stop stop-color="#225f8e"/><stop offset=".32" stop-color="#3a80aa"/><stop offset=".64" stop-color="#225977"/><stop offset="1" stop-color="#142e47"/>
+    </linearGradient>
+    <linearGradient id="rig-laton" x2=".27" y2="1">
+      <stop stop-color="#ffe8ad"/><stop offset=".35" stop-color="#b88237"/><stop offset=".74" stop-color="#8f622c"/><stop offset="1" stop-color="#e9b567"/>
+    </linearGradient>
+    <linearGradient id="rig-cable" x2="0" y2="1">
+      <stop stop-color="#9bafbb"/><stop offset=".42" stop-color="#546672"/><stop offset="1" stop-color="#172435"/>
+    </linearGradient>
+    <linearGradient id="rig-sombra-papel" x2=".32" y2="1">
+      <stop stop-color="#244360" stop-opacity=".055"/><stop offset=".67" stop-color="#cfe4fb" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#315379" stop-opacity=".119"/>
+    </linearGradient>
+    <linearGradient id="curl-gradient" x2=".25" y2="1">
+      <stop stop-color="#8aa5bd"/><stop offset=".33" stop-color="#dbe8f7"/><stop offset=".71" stop-color="#f3f9ff"/><stop offset="1" stop-color="#aebfce"/>
+    </linearGradient>
+    <filter id="rig-sombra" x="-.03" y="-.35" width="1.08" height="1.8"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="rig-contacto" x="-.18" y="-.23" width="1.43" height="1.5"><feGaussianBlur stdDeviation="1.8"/></filter>
+    <filter id="shadow-tight" x="-.2" y="-.3" width="1.48" height="1.6"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="page-clip"><path id="page-outline"/></clipPath>
+    <g id="rig-tornillo">
+      <ellipse ry="4.55" rx="5.9" fill="#1a2936"/>
+      <ellipse ry="3.76" rx="4.9" cy="-.42" fill="url(#rig-laton)" stroke="#38434a" stroke-width=".55"/>
+      <path d="m-1.9-1 2.5-.7 1.45 1.2-.5 1.2-2.15.42-1.5-.92Z" fill="#332b22"/>
+    </g>
+  </defs>
+  <image href="arte/portada/mesa.webp" x="0" y="0" width="1280" height="840"/>
+  <path id="sheet-shade" fill="url(#rig-sombra-papel)"/>
+  <g id="apparatus">
+    <g id="layer-paper-active" clip-path="url(#page-clip)">
+      <path id="sheet-grid-minor" fill="none" stroke="#6085a4" stroke-opacity=".36" stroke-width=".69"/>
+      <path id="sheet-grid-major" fill="none" stroke="#5c83a9" stroke-opacity=".54" stroke-width="1"/>
+      <g id="ink-layer"></g>
+    </g>
+    <g id="layer-page-curl">
+      <path id="curl-shadow" fill="#263754" opacity=".33" filter="url(#shadow-tight)"/>
+      <path id="curl-back" fill="url(#curl-gradient)" stroke="#91a9c5"/>
+    </g>
+    <path id="sombra-puente" fill="#172c46" opacity=".34" filter="url(#rig-sombra)"/>
+    <g id="soportes-puente"></g>
+    <g id="gantry-y"></g>
+    <g id="cable-capa">
+      <path fill="none" stroke="#0b1520" stroke-width="11" stroke-linecap="round"/>
+      <path fill="none" stroke="url(#rig-cable)" stroke-width="8"/>
+      <path fill="none" stroke="#0f1724" stroke-opacity=".82" stroke-width="7.8" stroke-dasharray="1.4 5.6"/>
+      <path fill="none" stroke="#d0c8bb" stroke-width="1.15" stroke-opacity=".62" stroke-dasharray="5.6 1.4" transform="translate(0 -2.3)"/>
+    </g>
+    <ellipse id="tip-shadow" rx="7" ry="2.15" fill="#14293c"/>
+    <g id="carriage-x"><g id="pen-stylus"></g></g>
+    <circle id="punta-proyectada" r="0"/>
+    <circle id="contact" r="3.8" fill="#ffe4a2" pointer-events="none"/>
+  </g>
+</svg>
+<script id="camara-portada" type="application/json">{"viewBox":[0,0,1280,840],"eye":[7,-17.8,23.2],"matrix":[[2.585123539,0.838529408,-0.156518698,0.461192667],[-0.858270645,3.128519535,2.585124016,1.720659375],[-0.235375807,0.580033123,-0.780102372,29.870571136],[-0.235328764,0.579917192,-0.779946446,30.064580917]],"bed":{"halfWidth":5.15,"halfDepth":3.13,"paperZ":0.709,"railX":6.02,"railZ":0.907,"bridgeZ":2.48}}</script>
+
+          </div>
+          <div class="intro">
+            <h1 id="titulo" tabindex="-1">NexoLineal</h1>
+            <p class="subtitle">Calculadora de álgebra lineal</p>
+            <div class="rule"></div>
+            <div id="example">
+              <p id="example-title">Ejemplo de sistema</p>
+              <div id="formula" class="formula"><span class="brace">{</span><span>2<i>x</i> + <i>y</i> = 5<br><i>x</i> − <i>y</i> = 1</span></div>
+              <button id="open-example" class="gold" data-open="sistemas">
+                <span>Abrir en Sistemas lineales</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <use href="#i-arrow"/>
+                </svg>
+              </button>
+            </div>
+            <div class="transport" role="group" aria-label="Controles del trazador">
+            <button class="icon-btn" id="prev" aria-label="Escena anterior" title="Escena anterior">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <use href="#i-back"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="pause" aria-label="Pausar animación" title="Pausar animación">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <use href="#i-pause"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="next" aria-label="Escena siguiente" title="Escena siguiente">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <use href="#i-next"/>
+              </svg>
+            </button>
+            </div>
+          </div>
+          <div id="catalogo-modulos" class="catalogo-modulos" hidden inert>
+            <nav class="catalogo-navegacion" aria-labelledby="titulo-modulos">
+              <h1 id="titulo-modulos" class="titulo-interfaz" tabindex="-1">Módulos</h1>
+              <ul id="lista-modulos" class="lista-modulos"></ul>
+            </nav>
+          </div>
+        </section>
+    </main>
+  </body>
+</html>

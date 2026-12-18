@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro" data-pagina="inicio">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexoLineal · Álgebra Lineal y Cálculo</title>
+  <meta name="description" content="Calculadora educativa de sistemas, vectores, matrices, derivadas, integrales y aritmética.">
+  <link rel="icon" href="assets/icono.ico">
+
+  <!-- Estilos incluidos para abrir el programa sin conexión. -->
+  <link rel="stylesheet" href="assets/vendor/tailwind.css">
+
+  <!-- SweetAlert2 -->
+  <link rel="stylesheet" href="assets/vendor/sweetalert2.min.css">
+  <script src="assets/vendor/sweetalert2.all.min.js"></script>
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="assets/vendor/katex.min.css" crossorigin="anonymous">
+  <script defer src="assets/vendor/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/vendor/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Pyodide -->
+  <!-- Pyodide se carga solo si no se inició el servidor Python local. -->
+
+  <!-- Ajustes visuales pequeños que Tailwind no cubre cómodamente -->
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/sistemas.css">
+  <link rel="stylesheet" href="css/algebra.css">
+  <link rel="stylesheet" href="css/inicio.css">
+  <link id="estilo-consola" rel="stylesheet" href="css/consola.css" media="not all">
+  <link id="estilo-taller" rel="stylesheet" href="assets/taller/mesa-integrada.css" media="not all">
+</head>
+<body class="min-h-full antialiased">
+
+  <!-- Pantalla de carga -->
+  <div id="contenedor-carga" style="display:none" class="fixed inset-0 z-[100] flex items-center justify-center bg-nexo-950 transition-opacity duration-500">
+    <div class="w-[min(92vw,420px)] rounded-3xl border border-slate-800 bg-nexo-900 p-8 shadow-nexo">
+      <div class="flex items-center gap-4">
+        <img src="assets/icono.ico" alt="NexoLineal" class="h-14 w-14 rounded-2xl shadow-lg">
+        <div>
+          <p class="text-lg font-bold text-white">NexoLineal</p>
+          <p id="texto-carga" role="status" class="text-sm text-slate-400">Inicializando Python…</p>
+        </div>
+      </div>
+      <div class="mt-6 h-2 overflow-hidden rounded-full bg-slate-800">
+        <div id="barra-carga" class="h-full w-0 rounded-full bg-gradient-to-r from-blue-600 via-sky-400 to-cyan-300 transition-all duration-500"></div>
+      </div>
+      <button id="reintentar-carga" type="button" class="btn-secundario mt-4" data-icon="recargar" hidden>Reintentar</button>
+    </div>
+  </div>
+
+  <section id="vista-inicio" data-vista="inicio" aria-label="Inicio de NexoLineal">
+    <iframe id="nexo-portada" src="assets/portada/planos.html" title="Inicio de NexoLineal"></iframe>
+  </section>
+
+  <header hidden id="inicio-barra" class="inicio-barra">
+    <button type="button" id="inicio-marca" aria-label="Volver al inicio de NexoLineal">
+      <span class="inicio-wordmark" aria-hidden="true">NEXOLINEAL</span>
+    </button>
+    <button id="nexo-toggle" type="button" role="switch" aria-checked="false" aria-label="Tema oscuro">
+      <span class="toggle-chasis" aria-hidden="true"></span><span class="chasis-rotulo" aria-hidden="true">○ &nbsp;TOGGLE&nbsp; ●</span>
+    </button>
+    <div class="chasis-ventilacion" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="inicio-acciones" class="nexo-acciones" aria-label="Preferencias y ayuda"></div>
+    <div class="chasis-perillas" aria-label="Controles del visor">
+      <button type="button" class="chasis-perilla" id="visor-encendido" aria-pressed="true" aria-label="Animación del visor">
+        <span class="perilla-cara" aria-hidden="true"></span><span class="chasis-rotulo" aria-hidden="true"><i class="led"></i>PWR</span>
+      </button>
+      <button type="button" class="chasis-perilla" id="visor-modo" aria-label="Siguiente vista previa">
+        <span class="perilla-cara" aria-hidden="true"></span><span class="chasis-rotulo" aria-hidden="true">SET / MOD</span>
+      </button>
+    </div>
+  </header>
+
+  <section hidden id="inicio-consola" aria-labelledby="inicio-titulo">
+    <div class="inicio-hero">
+      <div class="inicio-texto">
+        <h1 id="inicio-titulo" class="inicio-wordmark" tabindex="-1">NEXOLINEAL</h1>
+        <p>Álgebra lineal, cálculo y métodos numéricos paso a paso.</p>
+        <div class="inicio-mandos">
+          <button type="button" id="visor-auto" class="visor-auto" aria-pressed="false" aria-label="Cambiar vistas previas automáticamente">
+            <span aria-hidden="true">PUSH</span><i aria-hidden="true"></i><span aria-hidden="true">AUTO</span>
+          </button>
+        </div>
+      </div>
+      <div class="inicio-equipo">
+        <div class="inicio-consola">
+          <div class="visor-teclas" id="visor-teclas-izquierda" role="group" aria-label="Módulos 1 a 3"></div>
+          <div class="visor-marco">
+            <button type="button" id="visor-abrir" class="visor-pantalla" aria-label="Abrir Sistemas lineales">
+              <svg id="visor-grafica" viewBox="0 0 420 430" aria-hidden="true"></svg>
+            </button>
+          </div>
+          <div class="visor-teclas" id="visor-teclas-derecha" role="group" aria-label="Módulos 4 a 6"></div>
+        </div>
+        <button type="button" id="inicio-ayuda" data-accion-nexo="ayuda" aria-haspopup="dialog">
+          <span class="ayuda-icono" aria-hidden="true">?</span><span>Ayuda</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <aside id="nexo-sidebar" class="nexo-sidebar" aria-label="Navegación de NexoLineal" hidden>
+    <nav class="nexo-sidebar-principal" aria-label="Módulos">
+      <button id="nexo-home" class="nexo-icono" type="button" aria-label="Inicio" title="Inicio"></button>
+      <button id="nexo-buscar" class="nexo-icono" type="button" aria-haspopup="dialog" aria-label="Buscar módulos y teoremas" title="Buscar módulos y teoremas"></button>
+      <hr>
+      <div id="nexo-modulos-nav"></div>
+    </nav>
+    <div class="nexo-sidebar-inferior">
+      <div id="nexo-sidebar-acciones" class="nexo-acciones" aria-label="Preferencias y ayuda"></div>
+      <button id="nexo-logo" class="nexo-icono" type="button" aria-label="Inicio de NexoLineal" title="NexoLineal">
+        <img src="assets/icono.ico" alt="" width="30" height="30">
+      </button>
+    </div>
+  </aside>
+
+  <dialog id="nexo-dialogo" class="nexo-dialogo" aria-labelledby="nexo-dialogo-titulo">
+    <header>
+      <h2 id="nexo-dialogo-titulo"></h2>
+      <button id="nexo-dialogo-cerrar" class="nexo-icono" type="button" aria-label="Cerrar" title="Cerrar"></button>
+    </header>
+    <div id="nexo-dialogo-contenido"></div>
+  </dialog>
+
+  <div id="nexo-anclaje-trabajo" hidden></div>
+  <main id="nexo-trabajo" class="nexo-trabajo mx-auto w-full max-w-[1760px] px-3 py-6 sm:px-5 lg:px-6 2xl:px-8" hidden>
+    <header id="nexo-modulo-cabecera" class="nexo-modulo-cabecera" hidden>
+      <p id="nexo-modulo-etiqueta"></p>
+      <h1 id="nexo-modulo-titulo" tabindex="-1"></h1>
+    </header>
+    <nav id="nexo-calculadora-tabs" class="nexo-subnav" aria-label="Herramientas de la calculadora" hidden>
+      <button type="button" data-ruta="basica" data-icon="basica">Calculadora</button>
+      <button type="button" data-ruta="graficador" data-icon="grafica-sistema">Graficadora</button>
+      <button type="button" data-ruta="posicional" data-icon="base-numerica">Notación posicional</button>
+    </nav>
+    <nav id="nexo-numericos-volver" class="nexo-subnav" aria-label="Métodos numéricos" hidden>
+      <button type="button" data-ruta="raices" data-icon="anterior">Volver a métodos numéricos</button>
+    </nav>
+
+    <!-- SISTEMAS LINEALES -->
+    <section id="vista-sistemas" data-vista="sistemas" class="hidden space-y-6">
+      <form id="sistema-configuracion" novalidate>
+        <fieldset id="sistema-campos" class="sis-layout">
+          <article class="sis-card sis-input-card">
+            <header class="sis-card-header">
+              <div>
+                <h2>Sistema</h2>
+              </div>
+            </header>
+            <section class="sis-editor" aria-label="Datos del sistema">
+              <h2 id="sistema-entrada-titulo">Matriz aumentada [A | b]</h2>
+              <div id="sistema-grid" class="sis-matrix-viewport scroll-thin"></div>
+              <p id="sistema-factor-ayuda" hidden>Deja A vacía si solo tienes L, U y b.</p>
+              <div id="sistema-factores" class="sis-factores" hidden></div>
+              <label id="sistema-factores-campo" class="sis-opcion-entrada" hidden>
+                <input id="sistema-usar-factores" type="checkbox"> Usar factores L y U dados
+              </label>
+              <div id="iter-matriz" class="iter-desborde" hidden></div>
+              <div id="sistema-ecuaciones" hidden>
+                <textarea id="sistema-texto" aria-labelledby="sistema-entrada-titulo"
+                  rows="4" maxlength="240000" spellcheck="false" autocomplete="off"
+                  placeholder="2x1 + x2 = 5&#10;x1 − x2 = 1" aria-describedby="sistema-ecuaciones-ayuda"></textarea>
+                <small id="sistema-ecuaciones-ayuda">Pulsa Enter para añadir otra ecuación. Puedes usar x1, x2… o c1, c2…</small>
+                <div id="sistema-vista-previa" class="sis-equation-preview" aria-label="Vista previa en notación matemática" hidden></div>
+              </div>
+              <fieldset id="iter-vector-entrada" class="iter-vector-caja" hidden>
+                <legend>Vector inicial <span class="iter-x-inicial">x<sup>(0)</sup></span></legend>
+                <div id="iter-inicial" class="iter-inicial"></div>
+              </fieldset>
+              <div id="iter-opciones" class="sis-opciones-entrada" hidden>
+                <label for="iter-reordenar" class="sis-opcion-entrada">
+                  <input id="iter-reordenar" type="checkbox"> Reordenar ecuaciones si hace falta
+                </label>
+                <label id="iter-residuo-campo" for="iter-residuo" class="sis-opcion-entrada" hidden>
+                  Tolerancia de residuo relativo
+                  <input id="iter-residuo" class="input-nexo" value="0.0001" inputmode="decimal">
+                </label>
+              </div>
+            </section>
+          </article>
+
+          <aside class="sis-card sis-controls" aria-labelledby="sistema-config-titulo">
+            <header class="sis-card-header">
+              <div>
+                <h2 id="sistema-config-titulo">Configuración</h2>
+                <p>Elige cómo ingresar y resolver el sistema.</p>
+              </div>
+            </header>
+            <div class="sis-control-row sis-selector-metodo">
+              <label for="sistema-metodo">Método
+                <select id="sistema-metodo" class="select-nexo">
+                  <button type="button"><selectedcontent></selectedcontent></button>
+                  <option value="gauss-jordan">Gauss-Jordan</option>
+                  <option value="gauss">Gauss</option>
+                  <option value="igualacion">Igualación</option>
+                  <option value="sustitucion">Sustitución</option>
+                  <option value="reduccion">Reducción</option>
+                  <option value="lu">Factorización LU</option>
+                  <option value="inversa">Matriz inversa</option>
+                  <option value="cramer">Regla de Cramer</option>
+                  <option value="iterativos">Gauss-Seidel y Jacobi</option>
+                  <option value="gauss-seidel">Gauss-Seidel</option>
+                  <option value="jacobi">Jacobi</option>
+                </select>
+              </label>
+              <div>
+                <span id="sistema-modo-etiqueta" class="sis-field-label">Modo de entrada</span>
+                <button type="button" id="sistema-modo" class="sis-switch" role="switch"
+                  aria-label="Modo de ecuaciones lineales" aria-checked="false">
+                  <span class="sis-switch-track" aria-hidden="true"></span>
+                  <span id="sistema-modo-texto">Matriz aumentada</span>
+                </button>
+              </div>
+            </div>
+            <div id="sistema-dimensiones" class="sis-control-row">
+              <label for="sel-ecuaciones">Ecuaciones
+                <input id="sel-ecuaciones" class="input-nexo" type="number" min="1" max="128" step="1" value="3">
+              </label>
+              <label for="sel-variables">Variables
+                <input id="sel-variables" class="input-nexo" type="number" min="1" max="128" step="1" value="3">
+              </label>
+            </div>
+            <div id="sistema-cuadrada" class="sis-control-row">
+              <label for="sel-orden">Orden de A
+                <input id="sel-orden" class="input-nexo" type="number" min="1" max="64" step="1" value="3">
+              </label>
+
+            </div>
+            <div id="iter-campos" class="sis-control-row">
+              <div>
+                <label for="iter-tolerancia">Tolerancia</label>
+                <div class="sis-tolerancia">
+                  <input id="iter-tolerancia" class="input-nexo" inputmode="decimal" value="0.01">
+                  <select id="iter-criterio" class="select-nexo select-compacto" aria-label="Unidad de tolerancia">
+                    <button type="button"><selectedcontent></selectedcontent></button>
+                    <option value="porcentual">%</option>
+                    <option value="absoluto">Absoluta</option>
+                  </select>
+                </div>
+              </div>
+              <label for="iter-maximo">Máximo de iteraciones
+                <input id="iter-maximo" class="input-nexo" type="number" min="1" max="2000" step="1" value="100">
+              </label>
+            </div>
+            <details id="sistema-avanzadas" class="num-ayuda"><summary>Opciones avanzadas</summary>
+              <label class="sis-field-switch" for="sistema-solo-lu">Solo LU
+                <span><input id="sistema-solo-lu" type="checkbox" role="switch"></span>
+              </label>
+            <label id="sistema-minimos-campo" class="sis-opcion-entrada">
+              <input id="sistema-minimos" type="checkbox"> Calcular mínimos con x ≥ 0
+            </label>
+            </details>
+            <div class="sis-actions">
+              <button id="btn-resolver-sistema" type="submit" class="btn-primario" data-icon="resolver-sistema">Resolver sistema</button>
+              <button id="btn-ejemplo-sistema" type="button" class="btn-secundario" data-icon="ejemplo">Cargar ejemplo</button>
+            </div>
+            <p id="sistema-tamano" class="sis-tamano" role="status" hidden></p>
+          </aside>
+        </fieldset>
+      </form>
+      <section id="resultado-sistema" class="hidden" aria-label="Solución del sistema"></section>
+      <div id="iter-resultados" aria-live="polite" hidden></div>
+    </section>
+
+    <section id="vista-vectores" data-vista="vectores" data-algebra="vectores" class="hidden"></section>
+
+    <section id="vista-basica" data-vista="basica" class="hidden space-y-5">
+      <form id="basica-form" class="sis-layout">
+        <article class="sis-card sis-input-card">
+          <label for="basica-expresion" class="block text-sm font-bold">Expresión matemática</label>
+          <input id="basica-expresion" class="input-nexo mt-2 w-full font-mono text-xl" placeholder="Ejemplo: d/dx(x²) @ 2" autocomplete="off" spellcheck="false" aria-describedby="basica-ayuda">
+          <div id="basica-datos" hidden></div>
+          <div id="basica-previa" class="sis-formula" aria-label="Vista previa" hidden></div>
+          <details id="basica-ayuda" class="num-ayuda">
+            <summary>Cómo escribir un ejercicio</summary>
+            <div class="calc-ejemplos">
+              <button type="button" class="btn-secundario" data-calculo-ejemplo="x/(x-1)" data-icon="grafica-sistema">Función y dominio</button>
+              <button type="button" class="btn-secundario" data-calculo-ejemplo="d/dx(x²) @ 2" data-icon="tangente">Derivada en un punto</button>
+              <button type="button" class="btn-secundario" data-calculo-ejemplo="integral(x, 0, 2)" data-icon="integral">Integral definida</button>
+              <button type="button" class="btn-secundario" data-calculo-ejemplo="lim(x->0+, 1/x)" data-icon="limite">Límite lateral</button>
+              <button type="button" class="btn-secundario" data-calculo-ejemplo="log(8, 2)" data-icon="calculo">Logaritmo en base 2</button>
+              <button type="button" class="btn-secundario" data-calculo-ejemplo="base(1011, 2, 10)" data-icon="base-numerica">Base numérica</button>
+              <button type="button" class="btn-secundario" data-calculo-ejemplo="basevec([2,3], [[1,0],[0,1]], [[1,1],[1,-1]])" data-icon="combinaciones">Base vectorial</button>
+            </div>
+            <p id="basica-ayuda-modo" hidden></p>
+            <p>Para exponentes con varios términos usá paréntesis, como <code>e^(2x)</code>, <code>e^(x^2+2x+1)</code> o <code>exp(2x)</code>.</p>
+            <p>Podés escribir con el teclado o pegar LaTeX. <code>ln</code> es el logaritmo natural y <code>log(x)</code> usa base 10.</p>
+          </details>
+          <div class="sis-actions mt-4">
+            <button id="basica-calcular" type="submit" class="btn-primario" data-icon="basica">Resolver</button>
+          </div>
+        </article>
+        <aside class="sis-card sis-controls">
+          <details class="calc-configuracion" open><summary>Opciones de cálculo</summary>
+          <label class="block text-sm font-bold" for="basica-modo">Modo</label>
+          <select id="basica-modo" class="select-nexo w-full mt-2">
+            <option value="">Editor libre</option>
+            <option value="parcial">Derivadas parciales</option>
+            <option value="integral2">Integral doble</option>
+            <option value="integral3">Integral triple</option>
+            <option value="edo">EDO analítica</option>
+            <option value="edo_numerica">EDO numérica</option>
+          </select>
+          <div id="basica-ajustes" hidden></div>
+          <label class="calc-switch">
+            <input id="basica-grafica" type="checkbox" role="switch">
+            <span>Mostrar gráfica</span>
+          </label>
+          </details>
+          <details class="calc-teclado">
+            <summary>Teclado matemático</summary>
+            <div id="basica-teclas" class="mt-4 grid grid-cols-4 gap-2"></div>
+            <label class="mt-4 block text-sm"><input id="basica-grados" type="checkbox" class="mr-2">Grados para funciones trigonométricas numéricas</label>
+          </details>
+        </aside>
+      </form>
+      <div id="basica-resultado" class="num-resultados" aria-live="polite"></div>
+      <details class="sis-card" id="calc-identidades">
+        <summary>Identidades trigonométricas</summary>
+        <div class="calc-familias" role="group" aria-label="Familia de identidades">
+          <button class="btn-secundario" type="button" data-familia="cocientes" aria-pressed="true">Cocientes</button>
+          <button class="btn-secundario" type="button" data-familia="reciprocas" aria-pressed="false">Recíprocas</button>
+          <button class="btn-secundario" type="button" data-familia="cofunciones" aria-pressed="false">Cofunciones</button>
+          <button class="btn-secundario" type="button" data-familia="pitagoricas" aria-pressed="false">Pitagóricas</button>
+          <button class="btn-secundario" type="button" data-familia="productos" aria-pressed="false">Productos</button>
+        </div>
+        <div class="calc-identidades-cuerpo">
+          <div class="calc-hexagono" role="group" aria-label="Hexágono trigonométrico"></div>
+          <div id="calc-identidad" aria-live="polite" aria-atomic="true"></div>
+        </div>
+      </details>
+    </section>
+
+    <section id="vista-matrices" data-vista="matrices" data-algebra="matrices" class="hidden"></section>
+
+    <section id="vista-transformaciones" data-vista="transformaciones" data-algebra="transformaciones" class="hidden"></section>
+
+    <section id="vista-conjuntos" data-vista="conjuntos" class="hidden">
+      <form id="conjuntos-form" class="sis-layout">
+        <article class="sis-card sis-input-card">
+          <header class="sis-card-header"><div><h2>Conjuntos</h2><p>Operaciones y cardinalidades</p></div></header>
+          <div class="alg-entradas">
+            <div id="conjuntos-elementos" class="alg-campo ancho">
+              <label>Conjuntos nombrados<textarea class="input-nexo" name="definiciones" rows="4" placeholder="A = {1,2,3}&#10;B = {2,3,4}"></textarea></label>
+              <label>Expresión<input class="input-nexo" name="expresion" placeholder="A ∩ B"></label>
+              <small>Usá ∪, ∩, −, △, ∈, ⊆, =, |A| o A′. Para el complemento definí U. Se admiten [0,3) y {x ∈ ℤ | −2 ≤ x &lt; 5}.</small>
+            </div>
+            <div id="conjuntos-cantidades" class="alg-entradas ancho" hidden></div>
+          </div>
+        </article>
+        <aside class="sis-card sis-controls">
+          <header class="sis-card-header"><div><h2>Configuración</h2><p>Elige la operación</p></div></header>
+          <label class="alg-campo">Modo
+            <select class="select-nexo" name="modo">
+              <button type="button"><selectedcontent></selectedcontent></button>
+              <option value="elementos">Elementos</option>
+              <option value="cantidades">Cantidades</option>
+            </select>
+          </label>
+          <label id="conjuntos-tres" hidden><input name="tres" type="checkbox"> Incluir un tercer conjunto</label>
+          <p role="alert" id="conjuntos-error"></p>
+          <div class="sis-actions"><button type="submit" class="btn-primario" data-icon="conjuntos">Calcular</button>
+            <button type="button" id="conjuntos-ejemplo" class="btn-secundario" data-icon="ejemplo">Cargar ejemplo</button>
+            <button type="button" id="conjuntos-limpiar" class="btn-secundario" data-icon="limpiar">Limpiar</button></div>
+        </aside>
+      </form>
+      <div id="conjuntos-resultado" class="sis-card sis-result-panel" aria-live="polite" hidden></div>
+    </section>
+
+    <section id="vista-errores" data-vista="errores raices posicional graficador" class="hidden space-y-5">
+      <h2 id="numericos-titulo" class="nexo-herramienta-titulo"></h2>
+      <div id="numericos-contenido"></div>
+    </section>
+  </main>
+
+    <section hidden id="mesa" aria-label="Mesa de resolución">
+      <div class="banco">
+        <div class="cabezal"><div class="rotulo"><h1 id="titulo-mesa" class="titulo-interfaz" tabindex="-1"></h1></div></div>
+        <div class="cuerpo-banco">
+          <div class="mecanismo-mesa" aria-hidden="true">
+            <img class="pluma-mesa" src="assets/taller/arte/marco/pluma-movil.webp" alt="">
+            <span class="indicador-mesa"></span>
+          </div>
+        <div class="marco"><div class="hoja">
+          <div id="barra-mesa" hidden></div>
+          <div id="contenido-mesa" tabindex="0" aria-label="Hoja del ejercicio"></div>
+        </div></div>
+        <div class="pie-mesa">
+          <div class="lupa-hoja" role="group" aria-label="Tamaño de lectura">
+            <button type="button" id="reducir-hoja" title="Reducir tamaño de lectura" aria-label="Reducir tamaño de lectura" aria-controls="contenido-mesa">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+            </button>
+            <button type="button" id="restablecer-hoja" title="Restablecer tamaño de lectura" aria-label="Restablecer tamaño de lectura" aria-controls="contenido-mesa"><output id="escala-hoja" aria-live="polite">100 %</output></button>
+            <button type="button" id="ampliar-hoja" title="Ampliar tamaño de lectura" aria-label="Ampliar tamaño de lectura" aria-controls="contenido-mesa">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg>
+            </button>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+  <script src="assets/taller/lupa-hoja.js"></script>
+  <script src="js/visor-portada.js"></script>
+  <script src="js/descargas.js"></script>
+  <script src="js/ejecutar_python.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ayudas-resultados.js"></script>
+  <script type="module" src="js/calculadora.js"></script>
+  <script type="module" src="js/algebra.js"></script>
+  <script src="js/programa7.js"></script>
+  <script src="js/programa8.js"></script>
+  <script src="js/sistemas.js"></script>
+  <script src="js/banco.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>

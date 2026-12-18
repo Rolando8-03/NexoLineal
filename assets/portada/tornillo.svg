@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <radialGradient id="metal" cx=".3" cy=".22" r=".82">
+      <stop stop-color="#f4f5f5"/><stop offset=".30" stop-color="#a8adb1"/>
+      <stop offset=".65" stop-color="#676d74"/><stop offset=".84" stop-color="#a2a7ac"/><stop offset="1" stop-color="#3b4046"/>
+    </radialGradient>
+  </defs>
+  <circle cx="12" cy="12.4" r="10.9" fill="#121821" opacity=".63"/>
+  <circle cx="12" cy="11.6" r="10" fill="url(#metal)" stroke="#d3d6d8" stroke-width=".8"/>
+  <circle cx="12" cy="11.6" r="7.7" fill="none" stroke="#eceff1" stroke-opacity=".3" stroke-width=".7"/>
+  <path d="M10.8 7.4h2.4v3h3v2.4h-3v3h-2.4v-3h-3v-2.4h3z" transform="rotate(24 12 11.6)" fill="#41474e" stroke="#c7cbd0" stroke-width=".62"/>
+</svg>

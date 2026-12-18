@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head><base href="../portada/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1424">
+  <title>NexoLineal · Álgebra lineal y cálculo</title>
+  <link rel="icon" href="../../assets/icono.ico">
+  
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url(../portada/inter.woff2) format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    @font-face { font-family: "Plus Jakarta Sans"; src: url(../portada/jakarta.woff2) format("woff2"); font-weight: 500 800; font-display: swap; }
+    :root {
+      color-scheme: dark;
+      --fondo: #0b1424;
+      --tinta: #f4f3f0;
+      --secundario: #d7dee9;
+      --borde: #536071;
+      --division: #354155;
+      --control: #182536;
+      --panel: #172234;
+      --seleccion: #233149;
+      --acento: #afd0e8;
+      --foco: #a6c9e6;
+      --gutter: clamp(20px, 5.5vw, 96px);
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      --azul-vidrio: #4976de;
+      --azul-profundo: #19294d;
+      --borde-azul: #809cf0;
+      --ambar-vidrio: #edb165;
+      --borde-ambar: #f4c47b;
+    }
+    :root[data-tema="claro"] {
+      color-scheme: light;
+      --fondo: #f1f4f7;
+      --tinta: #15243b;
+      --secundario: #344762;
+      --borde: #7d8ca2;
+      --division: #aab8ca;
+      --control: #f7faff;
+      --panel: #fff;
+      --seleccion: #ddeafa;
+      --acento: #244b74;
+      --foco: #275f8c;
+      --azul-vidrio: #547ed4;
+      --azul-profundo: #557fc9;
+      --borde-azul: #325dac;
+      --ambar-vidrio: #d39335;
+      --borde-ambar: #a5681e;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 0;
+      min-height: 100vh;
+      color: var(--tinta);
+      background: var(--fondo);
+    }
+    button, input { color: inherit; font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; }
+    .contenedor {
+      width: min(100% - var(--gutter) * 2, 1600px);
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      margin-inline: auto;
+      padding-bottom: clamp(12px, 3.8svh, 48px);
+    }
+    .utilidades {
+      display: flex;
+      justify-content: end;
+      align-items: center;
+      gap: clamp(4px, 1.15vw, 17px);
+      min-height: clamp(52px, 7svh, 74px);
+    }
+    .herramienta {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--tinta);
+      padding-inline: 8px;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    .herramienta:hover, .herramienta[aria-expanded="true"] {
+      background: var(--control);
+      color: var(--acento);
+      border-color: var(--division);
+    }
+    .icono {
+      width: 23px;
+      height: 23px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+    .herramienta .chevron { width: 10px; height: 10px; }
+    [data-tema="oscuro"] .sol, [data-tema="claro"] .luna { display: none; }
+
+    .entrada {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+      align-items: center;
+      column-gap: clamp(19px, 3vw, 51px);
+      padding-block: 10px;
+    }
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.6vw, 26px);
+      margin: 0;
+      font: 650 clamp(30px, 3.65vw, 68px)/1.12 "Plus Jakarta Sans", Inter, sans-serif;
+      letter-spacing: -.052em;
+    }
+    .isotipo {
+      width: clamp(44px, 5.2vw, 88px);
+      height: auto;
+      flex: none;
+    }
+    .subtitulo {
+      margin: 14px 0 0;
+      color: var(--tinta);
+      font-size: clamp(17px, 1.9vw, 34px);
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -.024em;
+      text-wrap: pretty;
+    }
+    .busqueda {
+      position: relative;
+      z-index: 1;
+      max-width: 660px;
+      margin-top: clamp(20px, 2.5vw, 42px);
+    }
+    .campo {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.15vw, 18px);
+      border-bottom: 1px solid var(--borde);
+      padding-inline: 3px 6px;
+      background: transparent;
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+    .campo:focus-within {
+      border-color: var(--foco);
+      background: color-mix(in srgb, var(--control) 60%, transparent);
+    }
+    .indicador {
+      color: var(--acento);
+      font-size: 1rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .campo input {
+      outline: none;
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      font-size: clamp(16px, 1.15vw, 19px);
+      padding: 10px 0;
+    }
+    .campo input::placeholder { color: var(--secundario); opacity: 1; }
+    .keys { display: flex; gap: 8px; color: var(--secundario); }
+    kbd {
+      display: inline-block;
+      padding: 4px 7px;
+      border: 1px solid var(--borde);
+      border-radius: 7px;
+      font: 500 14px/1.1 Inter, sans-serif;
+      white-space: nowrap;
+    }
+    .campo kbd { font: inherit; font-size: 12px; border: 0; padding: 2px 3px; }
+    .resultados, dialog {
+      border: 1px solid var(--division);
+      border-radius: 16px;
+      background: var(--panel);
+      color: var(--tinta);
+      box-shadow: 0 16px 38px #0004;
+    }
+    .resultados {
+      position: absolute;
+      inset: calc(100% + 8px) 0 auto;
+      max-height: min(29svh, 260px);
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: 7px;
+      animation: revelar 140ms ease-out;
+    }
+    .resultado {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 150ms ease;
+    }
+    .resultado:hover, .resultado:focus-visible { background: var(--seleccion); }
+    .resultado small { display: block; margin-top: 3px; color: var(--secundario); }
+    .resultados p { margin: 10px 12px; color: var(--secundario); }
+
+    .planos {
+      display: block;
+      width: 100%;
+      height: min(56svh, 540px);
+      max-width: 680px;
+      justify-self: center;
+      user-select: none;
+      pointer-events: none;
+    }
+    .modulos { margin-top: clamp(10px, 2svh, 24px); }
+    .rejilla {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: minmax(0, 37fr) minmax(0, 34fr) minmax(0, 29fr);
+      column-gap: 0;
+      position: relative;
+    }
+    .rejilla::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      border-bottom: 1px solid var(--division);
+      pointer-events: none;
+    }
+    .modulo {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 1.25vw, 22px);
+      min-height: clamp(45px, 9svh, 84px);
+      padding: 10px 10px 10px 0;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: clamp(15px, 1.32vw, 23px);
+      letter-spacing: -.019em;
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+    .modulo:hover, .modulo:focus-visible { color: var(--acento); background: var(--control); }
+    .signo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 45px;
+      color: var(--acento);
+      flex: none;
+      font: italic clamp(20px, 1.65vw, 27px)/1.05 Cambria, "Times New Roman", serif;
+      letter-spacing: 0;
+    }
+    .signo .icono { width: 26px; height: 26px; }
+    .signo-largo { font-size: clamp(15px, 1.24vw, 19px); white-space: nowrap; }
+    .signo-largo sup { font-size: .7em; }
+    .signo i { font-style: inherit; }
+    .matriz {
+      font: 400 clamp(13px, 1vw, 16px)/1.04 Cambria, "Times New Roman", serif;
+      color: var(--tinta);
+      display: grid;
+      grid-template-columns: auto auto;
+      column-gap: .65em;
+      text-align: center;
+      position: relative;
+      padding: .08em .55em;
+      margin-inline: .12em;
+    }
+    .matriz::before, .matriz::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      width: .33em;
+      border-block: 1px solid currentColor;
+    }
+    .matriz::before { left: 0; border-left: 1px solid; }
+    .matriz::after { right: 0; border-right: 1px solid; }
+    .vector { position: relative; }
+    .vector::before { content: "→"; position: absolute; top: -.52em; left: .02em; font-size: .75em; }
+
+    dialog {
+      width: min(420px, calc(100vw - 32px));
+      max-height: min(70vh, 590px);
+      overflow: auto;
+      padding: 21px;
+      margin: max(14px, 4.8vw) var(--gutter) auto auto;
+    }
+    dialog[open] { animation: revelar 150ms ease-out; }
+    dialog::backdrop { background: #01061255; }
+    .panel-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .panel-cabecera h2 { margin: 0; font-size: 20px; }
+    .panel-cabecera .icono { width: 20px; height: 20px; }
+    .panel-cuerpo p { color: var(--secundario); line-height: 1.55; margin: 8px 0 14px; }
+    .panel-cuerpo button {
+      display: block;
+      width: 100%;
+      padding: 10px 12px;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      transition: background-color 150ms ease;
+    }
+    .panel-cuerpo button:hover, .panel-cuerpo button[aria-pressed="true"] {
+      background: var(--seleccion);
+      border-color: var(--division);
+    }
+    .panel-cuerpo .rejilla-atajos { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; margin: 0; }
+    .panel-cuerpo dd { margin: 0; justify-self: end; }
+    @keyframes revelar { from { opacity: 0; } to { opacity: 1; } }
+    .sr {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    @media (max-width: 950px) {
+      .modulo { gap: 9px; }
+      .signo { min-width: 30px; }
+    }
+    @media (max-width: 690px) and (orientation: portrait) {
+      .entrada { grid-template-columns: 1fr; row-gap: 8px; padding-block: 5px; }
+      .marca { font-size: clamp(25px, 6.7vw, 42px); }
+      .isotipo { width: clamp(40px, 10vw, 58px); }
+      .subtitulo { margin-top: 8px; font-size: clamp(16px, 4vw, 23px); }
+      .busqueda { margin-top: 12px; }
+      .planos { height: clamp(90px, calc(100svh - 385px), 320px); max-width: 385px; }
+      .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+      .rejilla::after { display: none; }
+      .rejilla li:not(:nth-last-child(-n+2)) { border-bottom: 1px solid var(--division); }
+      .modulo { font-size: 14px; min-height: 49px; padding: 7px 0; gap: 7px; }
+      .signo { min-width: 28px; }
+      .signo-largo { font-size: 12px; }
+      .signo .icono { width: 23px; height: 23px; }
+      dialog { margin-right: 16px; }
+    }
+    @media (max-width: 690px) {
+      .rejilla {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+      .rejilla li,.modulo {min-width:0}
+      .modulo {overflow-wrap:anywhere;line-height:1.3;font-size:14px}
+      .signo {flex-shrink:0}
+    }
+    @media (max-width: 360px) {
+      .rejilla {grid-template-columns:minmax(0,1fr)}
+      .modulo {flex-direction:row;align-items:center;justify-content:flex-start;min-height:39px;gap:9px}
+      .planos {display:block;height:clamp(86px,20svh,150px)}
+      .contenedor {height:auto;min-height:100dvh}
+      body {overflow-y:auto}
+    }
+    @media (max-width: 430px) {
+      .keys { display: none; }
+      .modulo { align-items: center; }
+      .signo-largo { max-width: 45px; white-space: normal; }
+    }
+    @media (max-width: 350px) and (orientation: portrait) {
+      .modulo { flex-direction: row; align-items: center; justify-content: start; min-height: 39px; gap: 9px; }
+      .signo { justify-content: start; }
+      .signo-largo { max-width: none; white-space: nowrap; }
+      .planos { height: clamp(86px, 20svh, 150px); }
+    }
+    @media (max-height: 515px) and (orientation: landscape) {
+      .contenedor { --gutter: clamp(14px, 4vw, 46px); }
+      .utilidades { min-height: 44px; }
+      .entrada { column-gap: 14px; padding-block: 4px; }
+      .marca { font-size: clamp(24px, 3.7vw, 44px); }
+      .subtitulo { margin-top: 7px; }
+      .busqueda { margin-top: 12px; }
+      .planos { height: min(48svh, 245px); }
+      .modulos { margin-top: 5px; }
+      .modulo { min-height: 41px; padding-block: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+<!-- Licencia de la tipografía Inter
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+<!-- Licencia de Plus Jakarta Sans
+Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="luna" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/></symbol>
+      <symbol id="sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1.8v2.4m0 15.6v2.4M1.8 12h2.4m15.6 0h2.4M4.8 4.8l1.7 1.7m11 11 1.7 1.7m0-14.4-1.7 1.7m-11 11-1.7 1.7"/></symbol>
+      <symbol id="chevron" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4"/></symbol>
+      <symbol id="historial" viewBox="0 0 24 24"><path d="M3 11a9.1 9.1 0 1 1 3.4 7.2M2.6 5.4V11h5.6M12 6.3v5.5l3.6 2.5"/></symbol>
+      <symbol id="teclado" viewBox="0 0 24 24"><rect x="1" y="4.2" width="22" height="15.6" rx="3"/><path d="M5.2 8.7h1m3.2 0h1m3.2 0h1m3.2 0h1M5.2 12h1m3.2 0h1m3.2 0h1m3.2 0h1m-10.7 4h7.8"/></symbol>
+      <symbol id="ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2.5-3 4.5M12 17h.01"/></symbol>
+      <symbol id="calculadora" viewBox="0 0 24 24"><rect x="2" y="1" width="20" height="22" rx="3"/><path d="M2 8h20"/><path d="M7 13h.1m4.9 0h.1m4.9 0h.1M7 18h.1m4.9 0h.1m4.9 0h.1" stroke-width="2.35"/></symbol>
+      <symbol id="cerrar" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    </defs>
+  </svg>
+  <main class="contenedor">
+    <div class="utilidades" aria-label="Preferencias y ayuda">
+      <button class="herramienta" type="button" id="cambiar-interfaz" title="Cambiar de interfaz" aria-label="Cambiar de interfaz" aria-haspopup="true"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M9 4v16m0-8h12"/></svg></button>
+      <button class="herramienta" type="button" data-panel="tema" title="Tema" aria-label="Cambiar tema">
+        <svg class="icono luna" aria-hidden="true"><use href="#luna"/></svg>
+        <svg class="icono sol" aria-hidden="true"><use href="#sol"/></svg>
+      </button>
+      <button class="herramienta" type="button" data-panel="historial" title="Historial" aria-label="Historial" aria-haspopup="dialog" aria-expanded="false"><svg class="icono" aria-hidden="true"><use href="#historial"/></svg></button>
+      <button class="herramienta" type="button" data-panel="atajos" title="Atajos del teclado" aria-label="Atajos del teclado" aria-haspopup="dialog" aria-expanded="false"><svg class="icono" aria-hidden="true"><use href="#teclado"/></svg></button>
+      <button class="herramienta" type="button" data-panel="ayuda" title="Ayuda" aria-label="Ayuda de NexoLineal" aria-haspopup="dialog" aria-expanded="false"><svg class="icono" aria-hidden="true"><use href="#ayuda"/></svg></button>
+    </div>
+
+    <section class="entrada" aria-labelledby="marca">
+      <div>
+        <h1 class="marca" id="marca">
+          <img class="isotipo" src="../../assets/icono.ico" width="256" height="256" alt="">
+          <span>NexoLineal</span>
+        </h1>
+        <p class="subtitulo">Álgebra lineal y cálculo, paso a paso.</p>
+        <form class="busqueda" role="search" autocomplete="off">
+          <div class="campo">
+            <span class="indicador" aria-hidden="true">nexo&gt;</span>
+            <label class="sr" for="consulta">Buscar un método</label>
+            <input id="consulta" type="search" placeholder="Buscar un método..." aria-controls="coincidencias" aria-keyshortcuts="Control+K Meta+K">
+            <span class="keys" aria-hidden="true"><kbd id="tecla-mod">Ctrl</kbd><kbd>K</kbd></span>
+          </div>
+          <div class="resultados" id="coincidencias" aria-label="Métodos y módulos encontrados" hidden></div>
+          <p id="estado-busqueda" class="sr" role="status"></p>
+        </form>
+      </div>
+
+      <svg class="planos" viewBox="0 0 680 554" aria-hidden="true">
+        <defs>
+          <linearGradient id="vidrio-base" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="var(--azul-vidrio)" stop-opacity=".43"/>
+            <stop offset=".65" stop-color="var(--azul-profundo)" stop-opacity=".16"/>
+            <stop offset="1" stop-color="var(--azul-vidrio)" stop-opacity=".45"/>
+          </linearGradient>
+          <linearGradient id="vidrio-vertical" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="var(--azul-vidrio)" stop-opacity=".57"/>
+            <stop offset=".5" stop-color="var(--azul-vidrio)" stop-opacity=".21"/>
+            <stop offset="1" stop-color="var(--azul-vidrio)" stop-opacity=".48"/>
+          </linearGradient>
+          <linearGradient id="vidrio-ambar" x1="0" y1="1" x2="1" y2="0">
+            <stop stop-color="var(--ambar-vidrio)" stop-opacity=".29"/>
+            <stop offset=".47" stop-color="var(--ambar-vidrio)" stop-opacity=".16"/>
+            <stop offset="1" stop-color="var(--ambar-vidrio)" stop-opacity=".42"/>
+          </linearGradient>
+          <radialGradient id="luz-punto">
+            <stop stop-color="#ffd493" stop-opacity=".63"/>
+            <stop offset=".32" stop-color="#ffc46f" stop-opacity=".26"/>
+            <stop offset="1" stop-color="#ffae56" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="rayas-base" width="24" height="19" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+            <path d="M0 .5h24" stroke="var(--borde-azul)" stroke-opacity=".17"/>
+          </pattern>
+          <pattern id="rayas-vertical" width="25" height="24" patternUnits="userSpaceOnUse">
+            <path d="M.5 0v24" stroke="var(--borde-azul)" stroke-opacity=".19"/>
+          </pattern>
+          <pattern id="rayas-ambar" width="22" height="21" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
+            <path d="M0 .5h22" stroke="var(--borde-ambar)" stroke-opacity=".18"/>
+          </pattern>
+          <path id="plano-base" d="m9 252 165-65 500 151-260 112Z"/>
+          <path id="plano-vertical" d="M178 7 379 129v413L179 423Z"/>
+          <path id="plano-ambar" d="m40 542 125-181q9-13 23-19l142-55q54-96 104-153 14-16 39-24L634 49 489 220q-11 14-32 22l-127 45-92 153Z"/>
+        </defs>
+        <use href="#plano-base" fill="url(#vidrio-base)" stroke="var(--borde-azul)" stroke-opacity=".61" stroke-width="1.2"/>
+        <use href="#plano-base" fill="url(#rayas-base)"/>
+        <use href="#plano-vertical" fill="url(#vidrio-vertical)" stroke="var(--borde-azul)" stroke-opacity=".8" stroke-width="1.2"/>
+        <use href="#plano-vertical" fill="url(#rayas-vertical)"/>
+        <use href="#plano-ambar" fill="url(#vidrio-ambar)" stroke="var(--borde-ambar)" stroke-opacity=".83" stroke-width="1.35"/>
+        <use href="#plano-ambar" fill="url(#rayas-ambar)"/>
+        <path d="m178 187 152 100 49 30" fill="none" stroke="var(--borde-azul)" stroke-opacity=".35"/>
+        <circle cx="330" cy="287" r="25" fill="url(#luz-punto)"/>
+        <circle cx="330" cy="287" r="4.5" fill="#fff1c7" stroke="#e9a95f" stroke-width="1.3"/>
+      </svg>
+    </section>
+
+    <nav class="modulos" aria-label="Módulos de NexoLineal">
+      <ul class="rejilla">
+        <li><a class="modulo" data-ruta="sistemas" href="../../index.html#sistemas" target="_parent"><span class="signo" aria-hidden="true"><span class="matriz"><span>1</span><span>0</span><span>0</span><span>1</span></span></span>Sistemas lineales</a></li>
+        <li><a class="modulo" data-ruta="vectores" href="../../index.html#vectores" target="_parent"><span class="signo" aria-hidden="true"><i class="vector">v</i></span>Vectores en el espacio</a></li>
+        <li><a class="modulo" data-ruta="matrices" href="../../index.html#matrices" target="_parent"><span class="signo" aria-hidden="true">A</span>Matrices</a></li>
+        <li><a class="modulo" data-ruta="transformaciones" href="../../index.html#transformaciones" target="_parent"><span class="signo signo-largo" aria-hidden="true"><i>T: ℝ<sup>n</sup> → ℝ<sup>m</sup></i></span>Transformaciones lineales</a></li>
+        <li><a class="modulo" data-ruta="basica" href="../../index.html#basica" target="_parent"><span class="signo" aria-hidden="true"><svg class="icono"><use href="#calculadora"/></svg></span>Calculadora</a></li>
+        <li><a class="modulo" data-ruta="numericos" href="../../index.html#numericos" target="_parent"><span class="signo signo-largo" aria-hidden="true">∫ f(x) dx</span>Métodos numéricos</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <dialog id="panel" aria-labelledby="panel-titulo">
+    <div class="panel-cabecera">
+      <h2 id="panel-titulo"></h2>
+      <form method="dialog"><button type="submit" class="herramienta" aria-label="Cerrar"><svg class="icono" aria-hidden="true"><use href="#cerrar"/></svg></button></form>
+    </div>
+    <div id="panel-cuerpo" class="panel-cuerpo"></div>
+  </dialog>
+
+  
+</body>
+</html>

@@ -1,0 +1,237 @@
+:root {
+  color-scheme:dark;
+  --canvas:#071a32;
+  --panel:#102842;
+  --text:#f7f1e5;
+  --muted:#abc3da;
+  --line:#8cabc84f;
+  --accent:#ffca66;
+  --display:Georgia,'Times New Roman',serif;
+}
+:root.light {
+  color-scheme:light;
+  --canvas:#d8e7f3;
+  --panel:#eff6fd;
+  --text:#122943;
+  --muted:#3d5c79;
+  --line:#36557460;
+}
+*, *::before, *::after {box-sizing:border-box}
+html, body {margin:0;width:100%;height:100%;overflow:hidden}
+body {background:var(--canvas);color:var(--text);font-family:var(--display)}
+button,input,select,textarea {font:inherit;color:inherit}
+button {background:none;border:0;cursor:pointer;padding:0}
+svg {display:block}
+[hidden] {display:none!important}
+:focus-visible {outline:2px solid #85ccff;outline-offset:3px}
+.light :focus-visible {outline-color:#225f9d}
+.definitions {position:absolute;width:0;height:0;overflow:hidden}
+.skip {position:fixed;z-index:30;top:-100px;left:12px;padding:10px;background:var(--panel);color:var(--text)}
+.skip:focus {top:10px}
+
+.herramientas {
+  position:fixed;
+  top:max(16px,env(safe-area-inset-top));
+  right:max(22px,env(safe-area-inset-right));
+  z-index:5;
+  display:flex;
+  align-items:center;
+  gap:clamp(2px,.7vw,12px);
+  color:#b9cde2;
+}
+.icon-btn {display:grid;place-items:center;width:44px;height:44px;border-radius:7px}
+.icon-btn svg {width:23px;height:23px}
+.icon-btn:hover,.icon-btn[aria-expanded=true] {color:var(--text);background:#88aac21e}
+.light .herramientas {color:#254561}
+.en-mesa > .herramientas,.en-mesa > #inicio,.en-mesa > .skip {display:none}
+
+#inicio,.escenario,.hero {width:100%;height:100dvh}
+.hero {
+  isolation:isolate;
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0, .97fr) minmax(0, 1.94fr);
+  align-content:center;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 76% 59%,#2e578372,transparent 50%),
+    linear-gradient(151deg,#0b1e36 14%,#112e4d 51%,#164173 82%,#102744);
+}
+.hero::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    linear-gradient(142deg,#07182b 0%,transparent 63%),
+    repeating-linear-gradient(166deg,#91b4d317 0 1px,#132b4c18 1px 5px,transparent 6px 141px),
+    url(arte/veta.svg) left bottom / 590px 183px repeat;
+  opacity:.61;
+}
+.light .hero {background:radial-gradient(ellipse at 74% 62%,#819cb9,transparent 60%),linear-gradient(153deg,#edf5fc 5%,#cfdeeb 57%,#a1b9cf)}
+.light .hero::before {opacity:.19}
+
+.drawing {grid-column:2;grid-row:1;align-self:center;min-width:0;position:relative;z-index:1;margin-left:-5.5%;margin-right:1%}
+#workbench {display:block;width:100%;height:auto;max-height:94dvh;overflow:visible}
+.objetos image {filter:drop-shadow(4px 7px 3px #05122270)}
+.intro {grid-column:1;grid-row:1;align-self:center;position:relative;z-index:2;padding:0 1rem 0 clamp(28px,4.2vw,104px)}
+.intro h1 {margin:0;font-weight:700;font-size:clamp(54px,6.45vw,130px);letter-spacing:-.061em;line-height:.95}
+.subtitle {margin:.4em 0 0;color:#a6d2f8;font-size:clamp(20px,2.22vw,45px);font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.light .subtitle {color:#244e7b}
+.rule {width:clamp(44px,4.3vw,85px);height:3px;margin:clamp(16px,2svh,25px) 0;background:#ecc274}
+#example {transition:opacity .24s,transform .24s}
+#example.changing {opacity:0;transform:translateY(5px)}
+#example-title {margin:0 0 .6em;font-size:clamp(18px,1.47vw,30px)}
+.formula {display:flex;height:2.42em;align-items:center;gap:.16em;font-size:clamp(25px,2.25vw,48px);line-height:1.2;white-space:nowrap}
+.brace {font-family:'Times New Roman',serif;font-size:2.65em;font-weight:300;line-height:.92}
+.formula sup {font-size:.6em}
+.vector-name {position:relative}
+.vector-name::after {content:'';position:absolute;inset:.02em -.1em auto 0;height:.16em;background:currentColor;clip-path:polygon(0 44%,75% 44%,64% 0,100% 53%,65% 100%,75% 66%,0 66%)}
+.gold {
+  display:inline-flex;align-items:center;gap:.6em;
+  margin-top:clamp(15px,2.2svh,26px);padding:.64em .92em;
+  color:#142033;
+  background:linear-gradient(162deg,#ffe49d,#ffc861 38%,#e8a12c);
+  border:1px solid #ffe09b;border-radius:8px;
+  font-weight:bold;font-size:clamp(16px,1.26vw,27px);text-align:left;
+  box-shadow:inset 0 1px #fff2c7,0 4px 9px #03122c67;
+}
+.gold:hover {background:#ffda83}
+.gold svg {width:1.13em;height:1.13em;flex:none}
+.transport {display:flex;gap:2px;margin-top:clamp(13px,3svh,37px);color:var(--muted)}
+.transport .icon-btn {width:39px;height:39px;border:1px solid #9bbed62b}
+.transport .icon-btn svg {width:17px;height:17px}
+:root[data-interfaz=clasica] .hero {grid-template-columns:minmax(0,1fr);background:var(--canvas)}
+:root[data-interfaz=clasica] .hero::before,:root[data-interfaz=clasica] .drawing {display:none}
+:root[data-interfaz=clasica] .intro {width:min(100%,680px);justify-self:center;padding:0 22px}
+:root[data-interfaz=clasica] .transport #pause {display:none}
+
+dialog {
+  width:min(520px,calc(100% - 28px));max-height:min(78dvh,590px);
+  color:var(--text);background:var(--panel);border:1px solid var(--line);
+  padding:19px;border-radius:13px;box-shadow:0 22px 70px #020c207d;
+  overflow:hidden;
+}
+dialog[open] {display:flex;flex-direction:column}
+dialog::backdrop {background:#020a16a6}
+#panel h2 {margin:0 42px 12px 0;font-size:1.65rem;line-height:1.15}
+#panel .dismiss {position:absolute;top:7px;right:7px}
+#panel-content {overflow:auto;min-height:0;overscroll-behavior:contain;font:14px/1.45 Inter,system-ui,sans-serif}
+#panel-content p {margin:.45rem 0 .8rem;color:var(--muted)}
+#panel.interface-menu {position:fixed;inset:max(65px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) auto auto;margin:0;width:min(330px,calc(100% - 35px))}
+#panel.interface-menu::backdrop {background:#020a1638}
+.panel-row {
+  display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;
+  padding:.75rem .7rem;text-align:left;border-top:1px solid var(--line);
+  font-weight:600;min-height:44px;
+}
+.panel-row:hover,.panel-row:focus-visible {background:#8baec21a}
+.panel-row small {display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.panel-row svg {width:19px;height:19px;flex-shrink:0;color:var(--accent)}
+.light .panel-row svg {color:#2a6095}
+#metodo {flex:none;height:42px;width:100%;background:var(--canvas);border:1px solid var(--line);border-radius:6px;padding:0 .7em;margin:0 0 8px;font:16px Inter,system-ui,sans-serif}
+#panel kbd {border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+
+@media (max-width:840px) and (orientation:portrait) {
+  .hero {grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:stretch;padding-top:clamp(66px,10dvh,104px)}
+  .herramientas {top:max(7px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
+  .drawing {grid-column:1;grid-row:2;margin:0;align-self:stretch;display:grid;place-items:center;min-height:0;overflow:hidden}
+  #workbench {width:100%;height:100%;max-height:none}
+  .intro {width:100%;padding:0 6% 0}
+  .intro h1 {font-size:clamp(46px,10.8vw,83px)}
+  .subtitle {font-size:clamp(19px,5.15vw,31px)}
+  .rule {margin:12px 0;width:46px}
+  #example-title {font-size:18px;margin-bottom:.26em}
+  .formula {font-size:clamp(23px,5.5vw,31px);height:2.36em}
+  .gold {margin-top:12px;font-size:clamp(14px,4.15vw,21px)}
+  .transport {margin-top:9px}
+  .transport .icon-btn {width:43px;height:37px}
+  :root[data-interfaz=clasica] .hero {grid-template-rows:1fr;padding-top:0}
+}
+@media (max-height:530px) and (orientation:landscape) {
+  .hero {grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+  .intro {padding-left:4vw}
+  .intro h1 {font-size:clamp(34px,6.5vw,62px)}
+  .subtitle {font-size:clamp(15px,2.6vw,24px)}
+  .rule {margin:10px 0}
+  #example-title {font-size:16px;margin-bottom:7px}
+  .formula {font-size:clamp(19px,2.8vw,27px)}
+  .gold {font-size:14px;margin-top:8px}
+  .transport {margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce) {#example {transition:none}}
+@media (max-width:840px) and (orientation:portrait) {
+  .hero {grid-template-rows:auto auto;align-content:center;gap:9px;padding-top:42px}
+  .drawing {overflow:hidden;align-self:center}
+  #workbench {height:auto;max-height:34dvh;overflow:visible}
+  .intro {align-self:end}
+}
+@media (max-height:620px) and (orientation:portrait) {
+  .hero {gap:6px;padding-top:44px}
+  .intro h1 {font-size:clamp(44px,10.1vw,63px)}
+  .rule {margin:8px 0}
+  #workbench {max-height:30dvh}
+}
+
+/* The workbench is lit on the tabletop behind the text. */
+:root:not([data-interfaz=clasica]) .hero {
+  background:
+    radial-gradient(ellipse at 75% 79%,#3e639d79,transparent 46%),
+    radial-gradient(ellipse at 77% 33%,#294f7561,transparent 55%),
+    linear-gradient(146deg,#091a30 9%,#102846 54%,#143353 80%,#0b1e38);
+}
+:root.light:not([data-interfaz=clasica]) .hero {
+  background:
+    radial-gradient(ellipse at 73% 65%,#6584a5aa,transparent 54%),
+    linear-gradient(147deg,#f6faff 7%,#d8e6f1 56%,#9fb8ce);
+}
+:root:not([data-interfaz=clasica]) .hero::before {
+  background:
+    linear-gradient(115deg,#07182bbf 0%,transparent 60%),
+    repeating-linear-gradient(167deg,#97bad622 0 1px,#0b1d3828 1px 3px,transparent 4px 126px),
+    url(arte/veta.svg) center bottom / 740px 216px repeat;
+}
+.drawing {margin-left:-2.8%}
+@media(min-width:1050px) {
+  .intro h1 {font-size:clamp(53px,6.2vw,130px)}
+}
+@media (max-width:840px) and (orientation:portrait) {
+  .drawing {margin:0}
+  #workbench {max-height:42dvh}
+}
+@media (max-height:620px) and (orientation:portrait) {
+  #workbench {max-height:38dvh}
+}
+
+/* Let the title lead the composition and leave the machine's proportions to the camera. */
+@media (min-width:841px), (orientation:landscape) {
+  :root:not([data-interfaz=clasica]) .hero {
+    grid-template-columns:minmax(0,.99fr) minmax(0,1.70fr);
+    grid-template-rows:minmax(0,1fr);
+    align-content:stretch;
+  }
+  .intro {align-self:start;margin-top:clamp(65px,13.1dvh,152px)}
+  .intro h1 {font-size:clamp(51px,5.55vw,118px)}
+  .subtitle {font-size:clamp(18px,1.86vw,37px)}
+  .drawing {margin-left:-2.3%}
+}
+@media (max-height:530px) and (orientation:landscape) {
+  .intro {margin-top:clamp(33px,9dvh,67px)}
+  .intro h1 {font-size:clamp(33px,5.5vw,59px)}
+  .subtitle {font-size:clamp(14px,2.28vw,23px)}
+}
+@media (max-width:840px) and (orientation:portrait) {
+  .hero {
+    align-content:start;
+    padding-top:clamp(68px,9.1dvh,96px);
+    gap:clamp(6px,1.15dvh,13px);
+  }
+  .intro {align-self:start}
+  .drawing {align-self:start}
+}
+@media (max-height:620px) and (orientation:portrait) {
+  .hero {padding-top:62px;gap:4px}
+  #workbench {max-height:37dvh}
+}
+:root[data-interfaz=clasica] .intro {align-self:center;margin-top:0}

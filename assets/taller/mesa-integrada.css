@@ -1,0 +1,310 @@
+/* The wide desk uses one undistorted view. Compact layouts repeat the straight part of each rail. */
+#mesa .banco {
+  --lateral-marco: 8.887%;
+  --alto-rotulo: clamp(54px, 7.45dvh, 85px);
+  --ancho-banco: min(calc(100% - clamp(12px, 3vw, 48px)), 1570px, calc((100dvh - var(--alto-rotulo) - 15px) * 1.8797));
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 53% 49%, #2a4b658c, #0b192be3 83%),
+    #102437 url(arte/veta.svg) center / 780px 245px repeat;
+}
+#mesa .cabezal {
+  flex: none;
+  height: var(--alto-rotulo);
+  width: var(--ancho-banco);
+  min-height: 0;
+  aspect-ratio: auto;
+  padding: 0;
+  background: none;
+}
+#mesa .rotulo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  max-width: 100%;
+  left: auto;
+  top: auto;
+  padding: 0 0 0 8%;
+  color: #fbf1dd;
+  text-shadow: 0 2px 4px #0007;
+}
+#mesa .rotulo h1 {
+  font:700 var(--titulo-interfaz)/1.08 var(--display);
+  letter-spacing:-.032em;
+  margin:0;
+}
+#mesa .cuerpo-banco {
+  width: var(--ancho-banco);
+  aspect-ratio: 4000 / 2128;
+  flex: none;
+  position: relative;
+  isolation: isolate;
+  background: #233b4d url(arte/marco/banco-natural.webp) center / contain no-repeat;
+  border-radius: clamp(8px, 1vw, 15px);
+  box-shadow: 0 9px 35px #030e1b88;
+}
+#mesa .marco {
+  position: absolute;
+  inset: 23.4% 8.50% 16.12% 8%;
+  padding: 0;
+  background: transparent;
+}
+#mesa .marco::before, #mesa .marco::after {display: none}
+#mesa .hoja {
+  padding: 0 clamp(6px, .67vw, 16px);
+  background-image:
+    linear-gradient(90deg, #243e5b1a, transparent 1.3%, transparent 98.7%, #243e5b15),
+    repeating-linear-gradient(0deg, transparent 0 79px, #315b7f15 79px 80px),
+    repeating-linear-gradient(90deg, transparent 0 79px, #315b7f15 79px 80px),
+    repeating-linear-gradient(0deg, transparent 0 15px, #315b7f10 15px 16px),
+    repeating-linear-gradient(90deg, transparent 0 15px, #315b7f10 15px 16px);
+  box-shadow: inset 0 4px 10px #14283f1f, inset 0 -4px 12px #14283f22;
+}
+#mesa #contenido-mesa {
+  padding-top: clamp(4px, .65dvh, 10px);
+  padding-bottom: clamp(12px, 1.8dvh, 23px);
+  scrollbar-color: #688ba9 #aebfd2;
+}
+#mesa #contenido-mesa > * {zoom: var(--zoom-hoja, 1)}
+#mesa #barra-mesa {
+  margin: clamp(5px, .85dvh, 12px) 0 0;
+  box-shadow: inset 0 1px #a9d2f155, inset 0 -1px #044f6a77, 0 2px 5px #142d4c52;
+}
+#mesa .ficha {
+  border-color: #6e8cab;
+  background: linear-gradient(148deg, #f8fcffb5, #cedfea80);
+  box-shadow: inset 0 1px #fff9, 0 2px 7px #2846602b;
+}
+#mesa .pie-mesa {
+  position: absolute;
+  inset: auto 0 1.5%;
+  display: grid;
+  place-items: end center;
+  height: auto;
+  background: transparent;
+}
+#mesa .lupa-hoja {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  color: #eaf4f9;
+  background: linear-gradient(180deg, #263d4d, #0c1f2e 70%);
+  border: 1px solid #6b7d84;
+  border-radius: 8px;
+  box-shadow: inset 0 1px #b6c2c64d, 0 2px 5px #0009;
+}
+#mesa .lupa-hoja button {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: clamp(25px, 3.2dvh, 42px);
+  border-radius: 6px;
+}
+#mesa .lupa-hoja button:hover:not([aria-disabled=true]) {background: #adcce72b}
+#mesa .lupa-hoja button[aria-disabled=true] {opacity: .48;cursor: default}
+#mesa .lupa-hoja svg {width: 16px;height: 16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+#mesa .lupa-hoja output {padding: 0 8px;color: #edd19d;font: 650 12px/1 Inter,sans-serif;font-variant-numeric: tabular-nums}
+#mesa .entrada {gap:clamp(14px,1.5vw,30px);padding:clamp(7px, .85vw, 17px)}
+#mesa .hoja-entrada {padding:clamp(5px,.7vw,13px)}
+#mesa .configuracion {padding:clamp(15px,1.25vw,25px)}
+#mesa .hoja-entrada h2,#mesa .configuracion h2 {font-size:clamp(23px,1.98vw,38px)}
+#mesa .hoja-entrada .campos {gap:clamp(9px,1vw,16px)}
+#mesa .matriz-celdas input {padding-block:clamp(.36em,.50vw,.55em)}
+:root[data-interfaz=clasica] #mesa .banco {--alto-rotulo: clamp(50px, 7.2dvh, 72px)}
+:root[data-interfaz=clasica] #mesa .rotulo {color:#ecf2f5}
+:root[data-interfaz=clasica] #mesa .hoja {background-image:linear-gradient(90deg,#233b521d,transparent 2%,transparent 98%,#233b521d)}
+
+@media (max-width: 740px), (max-height: 610px) {
+  #mesa .banco {
+    --alto-rotulo: 52px;
+    --ancho-banco: min(100%, 1000px);
+    --alto-base: 42px;
+  }
+  #mesa .rotulo {padding:0 max(13px,5vw)}
+  #mesa .cuerpo-banco {
+    flex: 1;
+    min-height: 0;
+    container-type: inline-size;
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  #mesa .cuerpo-banco::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 13.867cqw;
+    background: url(arte/marco/puente.webp) center top / 100% auto no-repeat;
+  }
+  #mesa .marco {
+    inset: 13.867cqw 0 var(--alto-base);
+    padding-inline: var(--lateral-marco);
+    background: #c4daeb;
+  }
+  #mesa .marco::before,#mesa .marco::after {
+    display: block;
+    width: var(--lateral-marco);
+    background-position: center, top;
+    background-size: 100% auto;
+    background-repeat: no-repeat, repeat-y;
+  }
+  #mesa .marco::before {background-image: url(arte/marco/anclaje-izquierdo.webp), url(arte/marco/canal-izquierdo.webp)}
+  #mesa .marco::after {background-image: url(arte/marco/anclaje-derecho.webp), url(arte/marco/canal-derecho.webp)}
+  #mesa .hoja {padding: 0 5px}
+  #mesa .pie-mesa {
+    inset: auto 0 0;
+    height: var(--alto-base);
+    padding-bottom: 2px;
+    background: url(arte/marco/base.webp) center top / 100% auto no-repeat;
+  }
+  #mesa .lupa-hoja button {min-width: 39px;height: 28px}
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  #mesa .banco {--alto-rotulo: 46px;--alto-base: 33px}
+}
+#mesa .vista-ecuaciones {
+  grid-column: 1 / -1;
+  margin-top: .2em;
+  padding: clamp(9px, .79vw, 16px) clamp(10px, 1.25vw, 24px);
+  border: 1px solid #819bb77a;
+  border-left: 3px solid #3c6588;
+  border-radius: 7px;
+  background: linear-gradient(140deg, #f4f9ff8c, #d6e7f15c);
+  box-shadow: inset 0 1px #fff9, 0 1px 3px #1b3b5824;
+}
+#mesa .vista-ecuaciones h3 {
+  font: 700 clamp(17px, 1.24vw, 25px)/1.2 var(--display);
+  margin: 0;
+}
+#mesa .vista-ecuaciones .katex-display {margin: .29em 0 .08em}
+
+#mesa .mecanismo-mesa {
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+}
+#mesa .pluma-mesa {position:absolute;left:74.675%;top:5.780%;width:7.8%;height:auto;filter:drop-shadow(2px 3px 2px #0a132757)}
+#mesa .indicador-mesa {
+  position:absolute;
+  left:9.3%;
+  top:94.55%;
+  width:.63%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#a9f3ff;
+  box-shadow:0 0 .53rem #72d8f8;
+  opacity:.85;
+}
+@media (min-width:721px) {
+  #mesa .entrada {--inicio-panel:clamp(13px,1.3vw,24px)}
+  #mesa .hoja-entrada,#mesa .configuracion {padding-top:var(--inicio-panel)}
+  #mesa .configuracion {padding-top:calc(var(--inicio-panel) - 1px)}
+}
+@media (max-width:740px), (max-height:610px) {
+  #mesa .pluma-mesa {left:74.0967%;top:3.003cqw;width:7.617%}
+  #mesa .indicador-mesa {top:auto;bottom:2px;left:9.55%;width:.8%}
+}
+
+:root[data-interfaz="taller"]:not([data-pagina="inicio"]) {
+  --nexo-fondo:#0a2542;
+  --nexo-riel:#071e36;
+  --nexo-riel-ancho:clamp(54px,5.5vw,92px);
+}
+html[data-interfaz="taller"]:not([data-pagina="inicio"]), html[data-interfaz="taller"]:not([data-pagina="inicio"]) body { overflow:hidden; }
+#mesa {display:grid; grid-template-columns:var(--nexo-riel-ancho) minmax(0,1fr); height:100dvh; min-height:0; color:#0d2847; background:#041a36;}
+#mesa :focus-visible {outline:3px solid #e99c1d; outline-offset:2px}
+#mesa #nexo-sidebar {position:relative; inset:auto; width:100%; height:100%; padding:14px 0; color:#e4eef4; background:linear-gradient(90deg,#03172e,#081e3b 84%,#05172d); border-right:1px solid #315370;}
+#mesa #nexo-sidebar .nexo-icono {color:inherit;}
+#mesa #nexo-sidebar .nexo-icono:is(:hover,[aria-current]) {background:linear-gradient(135deg,#13426a,#1c4c83); color:white;}
+#mesa #nexo-sidebar img {width:clamp(18px,1.8vw,31px); height:auto;}
+#mesa .banco {min-width:0; display:flex; flex-direction:column; height:100%; min-height:0;}
+#mesa .marco {display:flex; min-width:0; min-height:0;}
+#mesa .hoja {flex:1; min-width:0; min-height:0; display:flex; flex-direction:column;}
+#mesa #contenido-mesa {flex:1; overflow:auto; min-width:0; min-height:0; overscroll-behavior:contain; scrollbar-width:thin; }
+#mesa .rotulo h1 {--display:Georgia,serif; --titulo-interfaz:clamp(27px,4.15dvh,52px);}
+#mesa #nexo-trabajo {
+  color-scheme:light;
+  --nexo-fondo:#c4daeb;
+  --nexo-papel:#e3f2fc;
+  --nexo-base:#f2f8fd;
+  --nexo-suave:#d7e8f7;
+  --nexo-linea:#6e8cab;
+  --nexo-tinta:#071c35;
+  --nexo-sec:#38516b;
+  --nexo-acento:#155a89;
+  --nexo-accion:#c47b0b;
+  --nexo-selector-borde:#6a8cae;
+  --nexo-selector-menu:#f2f8fd;
+  --nexo-selector-foco:#1b659a;
+  margin:0; width:100%; min-height:100%; max-width:none; padding:8px; color:var(--nexo-tinta);
+}
+#mesa #nexo-modulo-cabecera { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+#mesa #nexo-trabajo :is(.sis-card,.num-tarjeta,.alg-resultados,.system-result-shell,.iter-panel) {
+  background:linear-gradient(148deg,#f8fcffdf,#cedfeaed);
+  color:var(--nexo-tinta);
+  border-color:#6e8cab;
+  box-shadow:inset 0 1px #fff9,0 2px 7px #2846602b;
+}
+#mesa #nexo-trabajo :is(.text-white,h2,h3,h4,.num-metricas strong,.sis-result-card h3,.iter-panel h4) {color:var(--nexo-tinta);}
+#mesa #nexo-trabajo :is(.input-nexo,.select-nexo,.sis-switch,.matrix-grid-input) {background:#f7fbfff2;color:#102943;border-color:#6a8cae;}
+#mesa #nexo-trabajo .btn-primario {background:linear-gradient(#ffda7c,#ffb534);border-color:#c47b0b;color:#171b27;}
+#mesa #nexo-trabajo .btn-secundario {background:#102e4b;border-color:#9ebcd5;color:#fffaf0;}
+#mesa #nexo-trabajo .nexo-subnav, #mesa #nexo-trabajo .sis-result-toolbar {background:#0b2b4d;color:#fff7e4;padding:4px 7px;border-radius:8px;}
+#mesa #nexo-trabajo .nexo-subnav button {color:#f2efe7;}
+#mesa #nexo-trabajo .nexo-subnav [aria-current] {color:#a9f2ff;background:#174d70;}
+@media (max-width:690px) {
+  #mesa {display:flex;flex-direction:column;}
+  #mesa #nexo-sidebar {height:46px;min-height:46px;flex-direction:row;white-space:nowrap;overflow:auto;gap:3px;padding:3px;border-bottom:1px solid #315370;}
+  #mesa #nexo-sidebar :is(nav,#nexo-modulos-nav,.nexo-sidebar-inferior,.nexo-acciones) { flex-direction:row;gap:2px; }
+  #mesa #nexo-sidebar hr {display:none;}
+  #mesa #nexo-sidebar .nexo-icono {width:34px;height:34px;min-height:34px;flex:none;}
+  #mesa #nexo-sidebar img {width:19px;height:19px;}
+  #mesa #nexo-logo {display:none;}
+  #mesa .banco {flex:1; min-height:0; height:auto;}
+  #mesa #nexo-trabajo {padding:5px;}
+}
+
+html[data-interfaz=taller]:not([data-pagina=inicio]) #mesa {position:fixed;inset:0;width:100%;overflow:hidden}
+#mesa .banco {overflow:hidden}
+#mesa #contenido-mesa {overflow-anchor:none;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+:root[data-tema=oscuro] #mesa #nexo-trabajo {
+  color-scheme:dark;
+  --nexo-papel:#142c43;
+  --nexo-base:#0d2338;
+  --nexo-suave:#224661;
+  --nexo-linea:#53718d;
+  --nexo-tinta:#f2f7fb;
+  --nexo-sec:#b7ccdf;
+  --nexo-acento:#96d6f5;
+  --nexo-selector-menu:#142c43;
+}
+#mesa #nexo-trabajo :is(.sis-card,.num-tarjeta,.alg-resultados,.system-result-shell,.iter-panel) {background:var(--nexo-papel);color:var(--nexo-tinta);box-shadow:0 2px 7px #10233526}
+#mesa #nexo-trabajo :is(.sis-result-card,.sis-step,.math-card,.num-metricas > div) {background:var(--nexo-base);color:var(--nexo-tinta)}
+#mesa #nexo-trabajo .sis-step [class*="bg-"] {background:var(--nexo-base)}
+#mesa #nexo-trabajo .sis-step > div:first-child {background:var(--nexo-suave)}
+#mesa #nexo-trabajo :is(.input-nexo,.select-nexo,.sis-switch,.matrix-grid-input) {background:var(--nexo-base);color:var(--nexo-tinta);border-color:var(--nexo-linea)}
+#mesa #nexo-trabajo :is(.text-white,[class*="text-slate-"],.sis-result-card h3,.sis-section-title,.num-metricas strong,.alg-explicacion p) {color:var(--nexo-tinta)}
+#mesa #nexo-trabajo .sis-result-toolbar {background:var(--nexo-base);color:var(--nexo-tinta)}
+#mesa #nexo-trabajo .sis-result-toolbar .system-result-tab {color:var(--nexo-sec)}
+#mesa #nexo-trabajo .sis-result-toolbar .system-result-tab-active {color:var(--nexo-acento);background:var(--nexo-suave)}
+#mesa #nexo-trabajo .sis-step .katex {color:inherit}
+@media (max-width:760px) {
+  :root[data-interfaz=taller]:not([data-pagina=inicio]) {--nexo-riel-ancho:0px}
+  #mesa .rotulo {padding-left:62px}
+  #mesa .banco {height:100%;width:100%}
+  #mesa #nexo-trabajo {padding:8px;min-height:100%;width:100%}
+  #mesa .marco {padding-inline:clamp(5px,2vw,12px)}
+  #mesa .marco::before,#mesa .marco::after {width:clamp(5px,2vw,12px)}
+  #mesa .hoja {padding-inline:2px}
+}
+@media (max-width:760px) {
+  #mesa .rotulo h1 {font-size:clamp(20px,6vw,27px);line-height:1.05}
+  #mesa .rotulo {padding-right:10px}
+}
+#mesa #nexo-trabajo .nexo-subnav {background:var(--nexo-base);color:var(--nexo-tinta)}
+#mesa #nexo-trabajo .nexo-subnav button {color:var(--nexo-sec)}
+#mesa #nexo-trabajo .nexo-subnav [aria-current] {background:var(--nexo-suave);color:var(--nexo-acento)}

@@ -1,0 +1,75 @@
+<!doctype html><html lang="es" data-interfaz="consola" data-pagina="inicio" data-tema="oscuro"><head><base href="../../">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexoLineal · Álgebra Lineal y Cálculo</title>
+  <meta name="description" content="Calculadora educativa de sistemas, vectores, matrices, derivadas, integrales y aritmética.">
+  <link rel="icon" href="assets/icono.ico">
+
+  <!-- Estilos incluidos para abrir el programa sin conexión. -->
+  <link rel="stylesheet" href="assets/vendor/tailwind.css">
+
+  <!-- SweetAlert2 -->
+  <link rel="stylesheet" href="assets/vendor/sweetalert2.min.css">
+  
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="assets/vendor/katex.min.css" crossorigin="anonymous">
+  
+  
+
+  <!-- Pyodide -->
+  <!-- Pyodide se carga solo si no se inició el servidor Python local. -->
+
+  <!-- Ajustes visuales pequeños que Tailwind no cubre cómodamente -->
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/sistemas.css">
+  <link rel="stylesheet" href="css/algebra.css">
+  <link rel="stylesheet" href="css/inicio.css">
+  <link rel="stylesheet" href="css/consola.css">
+  <link id="estilo-taller" rel="stylesheet" href="assets/taller/mesa-integrada.css" media="not all">
+</head><body>  <header id="inicio-barra" class="inicio-barra">
+    <button type="button" id="inicio-marca" aria-label="Volver al inicio de NexoLineal">
+      <span class="inicio-wordmark" aria-hidden="true">NEXOLINEAL</span>
+    </button>
+    <button id="nexo-toggle" type="button" role="switch" aria-checked="false" aria-label="Tema oscuro">
+      <span class="toggle-chasis" aria-hidden="true"></span><span class="chasis-rotulo" aria-hidden="true">○ &nbsp;TOGGLE&nbsp; ●</span>
+    </button>
+    <div class="chasis-ventilacion" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="inicio-acciones" class="nexo-acciones" aria-label="Preferencias y ayuda"></div>
+    <div class="chasis-perillas" aria-label="Controles del visor">
+      <button type="button" class="chasis-perilla" id="visor-encendido" aria-pressed="true" aria-label="Animación del visor">
+        <span class="perilla-cara" aria-hidden="true"></span><span class="chasis-rotulo" aria-hidden="true"><i class="led"></i>PWR</span>
+      </button>
+      <button type="button" class="chasis-perilla" id="visor-modo" aria-label="Siguiente vista previa">
+        <span class="perilla-cara" aria-hidden="true"></span><span class="chasis-rotulo" aria-hidden="true">SET / MOD</span>
+      </button>
+    </div>
+  </header>
+
+  <section id="inicio-consola" aria-labelledby="inicio-titulo">
+    <div class="inicio-hero">
+      <div class="inicio-texto">
+        <h1 id="inicio-titulo" class="inicio-wordmark" tabindex="-1">NEXOLINEAL</h1>
+        <p>Álgebra lineal, cálculo y métodos numéricos paso a paso.</p>
+        <div class="inicio-mandos">
+          <button type="button" id="visor-auto" class="visor-auto" aria-pressed="false" aria-label="Cambiar vistas previas automáticamente">
+            <span aria-hidden="true">PUSH</span><i aria-hidden="true"></i><span aria-hidden="true">AUTO</span>
+          </button>
+        </div>
+      </div>
+      <div class="inicio-equipo">
+        <div class="inicio-consola">
+          <div class="visor-teclas" id="visor-teclas-izquierda" role="group" aria-label="Módulos 1 a 3"></div>
+          <div class="visor-marco">
+            <button type="button" id="visor-abrir" class="visor-pantalla" aria-label="Abrir Sistemas lineales">
+              <svg id="visor-grafica" viewBox="0 0 420 430" aria-hidden="true"></svg>
+            </button>
+          </div>
+          <div class="visor-teclas" id="visor-teclas-derecha" role="group" aria-label="Módulos 4 a 6"></div>
+        </div>
+        <button type="button" id="inicio-ayuda" data-accion-nexo="ayuda" aria-haspopup="dialog">
+          <span class="ayuda-icono" aria-hidden="true">?</span><span>Ayuda</span>
+        </button>
+      </div>
+    </div>
+  </section><script src="js/visor-portada.js"></script><script>prepararVisorPortada([{"nombre": "Sistemas lineales", "id": "0"}, {"nombre": "Vectores", "id": "1"}, {"nombre": "Matrices", "id": "2"}, {"nombre": "Transformaciones", "id": "3"}, {"nombre": "Calculadora", "id": "4"}, {"nombre": "M\u00e9todos num\u00e9ricos", "id": "5"}],()=>{},matchMedia('(prefers-reduced-motion: reduce)'))(true)</script></body></html>

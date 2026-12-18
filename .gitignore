@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+/distribucion/node_modules/
+/distribucion/web/
+/distribucion/android/
+/distribucion/salida/
+/_site/
