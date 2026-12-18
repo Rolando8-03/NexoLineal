@@ -1,0 +1,1460 @@
+[
+  {
+    "caso": 1,
+    "entrada": {
+      "titulo": "1. Convergencia (sesión 21, ejemplo 1)",
+      "A": [
+        [
+          10,
+          3,
+          1
+        ],
+        [
+          5,
+          -10,
+          3
+        ],
+        [
+          1,
+          3,
+          10
+        ]
+      ],
+      "b": [
+        14,
+        -5,
+        14
+      ],
+      "x0": [
+        0,
+        0,
+        0
+      ],
+      "tolerancia": "0.0001",
+      "maximo": 100,
+      "reordenar": false
+    },
+    "resultado": {
+      "A": [
+        [
+          "10",
+          "3",
+          "1"
+        ],
+        [
+          "5",
+          "-10",
+          "3"
+        ],
+        [
+          "1",
+          "3",
+          "10"
+        ]
+      ],
+      "b": [
+        "14",
+        "-5",
+        "14"
+      ],
+      "presentacion": {
+        "matriz_original": "\\left[\\begin{array}{ccc|c}10 & 3 & 1 & 14 \\\\ 5 & -10 & 3 & -5 \\\\ 1 & 3 & 10 & 14\\end{array}\\right]",
+        "matriz_ordenada": "\\left[\\begin{array}{ccc|c}10 & 3 & 1 & 14 \\\\ 5 & -10 & 3 & -5 \\\\ 1 & 3 & 10 & 14\\end{array}\\right]",
+        "pasos_orden": [],
+        "pruebas": [
+          "|a_{11}|=|10|=10>3+1=4",
+          "|a_{22}|=|-10|=10>5+3=8",
+          "|a_{33}|=|10|=10>1+3=4"
+        ],
+        "despejes": [
+          "x_{1}=\\frac{14-3x_{2}-x_{3}}{10}",
+          "x_{2}=\\frac{-5-5x_{1}-3x_{3}}{-10}",
+          "x_{3}=\\frac{14-x_{1}-3x_{2}}{10}"
+        ],
+        "formas": [
+          {
+            "metodo": "Jacobi",
+            "T": [
+              [
+                "0",
+                "-3/10",
+                "-1/10"
+              ],
+              [
+                "1/2",
+                "0",
+                "3/10"
+              ],
+              [
+                "-1/10",
+                "-3/10",
+                "0"
+              ]
+            ],
+            "c": [
+              "7/5",
+              "1/2",
+              "7/5"
+            ],
+            "latex": "\\mathbf{x}^{(k+1)}=\\underbrace{\\begin{pmatrix}0&-\\frac{3}{10}&-\\frac{1}{10}\\\\\\frac{1}{2}&0&\\frac{3}{10}\\\\-\\frac{1}{10}&-\\frac{3}{10}&0\\end{pmatrix}}_{T}\\mathbf{x}^{(k)}+\\underbrace{\\begin{pmatrix}\\frac{7}{5}\\\\\\frac{1}{2}\\\\\\frac{7}{5}\\end{pmatrix}}_{\\mathbf{c}}"
+          },
+          {
+            "metodo": "Gauss-Seidel",
+            "T": [
+              [
+                "0",
+                "-3/10",
+                "-1/10"
+              ],
+              [
+                "0",
+                "-3/20",
+                "1/4"
+              ],
+              [
+                "0",
+                "3/40",
+                "-13/200"
+              ]
+            ],
+            "c": [
+              "7/5",
+              "6/5",
+              "9/10"
+            ],
+            "latex": "\\mathbf{x}^{(k+1)}=\\underbrace{\\begin{pmatrix}0&-\\frac{3}{10}&-\\frac{1}{10}\\\\0&-\\frac{3}{20}&\\frac{1}{4}\\\\0&\\frac{3}{40}&-\\frac{13}{200}\\end{pmatrix}}_{T}\\mathbf{x}^{(k)}+\\underbrace{\\begin{pmatrix}\\frac{7}{5}\\\\\\frac{6}{5}\\\\\\frac{9}{10}\\end{pmatrix}}_{\\mathbf{c}}"
+          }
+        ],
+        "formulas": [
+          {
+            "titulo": "Gauss-Seidel",
+            "latex": "x_i^{(k)}=\\frac{b_i-\\sum_{j<i}a_{ij}x_j^{(k)}-\\sum_{j>i}a_{ij}x_j^{(k-1)}}{a_{ii}}"
+          },
+          {
+            "titulo": "Jacobi",
+            "latex": "x_i^{(k)}=\\frac{b_i-\\sum_{j\\ne i}a_{ij}x_j^{(k-1)}}{a_{ii}}"
+          },
+          {
+            "titulo": "Norma infinito (criterio de parada)",
+            "latex": "\\|\\Delta\\mathbf{x}^{(k)}\\|_\\infty=\\max_i|x_i^{(k)}-x_i^{(k-1)}|\\leq\\varepsilon"
+          },
+          {
+            "titulo": "Norma euclidiana",
+            "latex": "\\|\\Delta\\mathbf{x}^{(k)}\\|_2=\\sqrt{\\sum_i(x_i^{(k)}-x_i^{(k-1)})^2}"
+          },
+          {
+            "titulo": "Residuo",
+            "latex": "\\|A\\mathbf{x}^{(k)}-\\mathbf{b}\\|_\\infty=\\max_i|\\sum_j a_{ij}x_j^{(k)}-b_i|"
+          }
+        ]
+      },
+      "referencia_metodo": "Gauss",
+      "orden": [
+        1,
+        2,
+        3
+      ],
+      "reordenado": false,
+      "original": {
+        "filas": [
+          {
+            "fila": 1,
+            "origen": 1,
+            "diagonal": "10",
+            "resto": "4",
+            "domina": true
+          },
+          {
+            "fila": 2,
+            "origen": 2,
+            "diagonal": "10",
+            "resto": "8",
+            "domina": true
+          },
+          {
+            "fila": 3,
+            "origen": 3,
+            "diagonal": "10",
+            "resto": "4",
+            "domina": true
+          }
+        ],
+        "dominante": true,
+        "ceros": []
+      },
+      "diagonal": {
+        "filas": [
+          {
+            "fila": 1,
+            "origen": 1,
+            "diagonal": "10",
+            "resto": "4",
+            "domina": true
+          },
+          {
+            "fila": 2,
+            "origen": 2,
+            "diagonal": "10",
+            "resto": "8",
+            "domina": true
+          },
+          {
+            "fila": 3,
+            "origen": 3,
+            "diagonal": "10",
+            "resto": "4",
+            "domina": true
+          }
+        ],
+        "dominante": true,
+        "ceros": []
+      },
+      "resultados": {
+        "Jacobi": {
+          "estado": "convergencia",
+          "iteraciones": 16,
+          "tabla": [
+            {
+              "k": 0,
+              "x": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error": null,
+              "error2": null,
+              "residuo": 14.0
+            },
+            {
+              "k": 1,
+              "x": [
+                1.4,
+                0.5,
+                1.4
+              ],
+              "error": 1.4,
+              "error2": 2.0420577856662137,
+              "residuo": 11.2
+            },
+            {
+              "k": 2,
+              "x": [
+                1.1099999999999999,
+                1.6199999999999999,
+                1.1099999999999999
+              ],
+              "error": 1.1199999999999999,
+              "error2": 1.1927279656317278,
+              "residuo": 3.0699999999999967
+            },
+            {
+              "k": 3,
+              "x": [
+                0.8030000000000002,
+                1.388,
+                0.8030000000000002
+              ],
+              "error": 0.3069999999999997,
+              "error2": 0.49226212529505015,
+              "residuo": 2.4559999999999977
+            },
+            {
+              "k": 4,
+              "x": [
+                0.9033000000000001,
+                1.1424,
+                0.9033000000000001
+              ],
+              "error": 0.24559999999999982,
+              "error2": 0.2836186524190535,
+              "residuo": 0.8023999999999996
+            },
+            {
+              "k": 5,
+              "x": [
+                0.96695,
+                1.2226400000000002,
+                0.96695
+              ],
+              "error": 0.08024000000000009,
+              "error2": 0.12058649426863682,
+              "residuo": 0.5091999999999981
+            },
+            {
+              "k": 6,
+              "x": [
+                0.936513,
+                1.27356,
+                0.936513
+              ],
+              "error": 0.050919999999999854,
+              "error2": 0.06667584523648708,
+              "residuo": 0.2434959999999995
+            },
+            {
+              "k": 7,
+              "x": [
+                0.9242807,
+                1.2492104000000002,
+                0.9242807
+              ],
+              "error": 0.02434959999999986,
+              "error2": 0.029869070068216007,
+              "residuo": 0.09785840000000157
+            },
+            {
+              "k": 8,
+              "x": [
+                0.9328088099999998,
+                1.23942456,
+                0.9328088099999998
+              ],
+              "error": 0.009785840000000157,
+              "error2": 0.015531258315081831,
+              "residuo": 0.06822487999999893
+            },
+            {
+              "k": 9,
+              "x": [
+                0.934891751,
+                1.2462470479999999,
+                0.934891751
+              ],
+              "error": 0.006822487999999849,
+              "error2": 0.0074312602517409765,
+              "residuo": 0.02255040499999872
+            },
+            {
+              "k": 10,
+              "x": [
+                0.9326367105,
+                1.2479134008,
+                0.9326367105
+              ],
+              "error": 0.0022550405000000273,
+              "error2": 0.003598214413754237,
+              "residuo": 0.01804032399999933
+            },
+            {
+              "k": 11,
+              "x": [
+                0.9323623087099999,
+                1.2461093684,
+                0.9323623087099999
+              ],
+              "error": 0.001804032399999933,
+              "error2": 0.001845298237402284,
+              "residuo": 0.005686498990000288
+            },
+            {
+              "k": 12,
+              "x": [
+                0.932930958609,
+                1.245889846968,
+                0.932930958609
+              ],
+              "error": 0.0005686498990000732,
+              "error2": 0.0008336156634642333,
+              "residuo": 0.004549199192000586
+            },
+            {
+              "k": 13,
+              "x": [
+                0.9329399500487,
+                1.2463447668872,
+                0.9329399500487
+              ],
+              "error": 0.000454919919200103,
+              "error2": 0.0004550975992694162,
+              "residuo": 0.0013737511973008765
+            },
+            {
+              "k": 14,
+              "x": [
+                0.9328025749289701,
+                1.2463519600389599,
+                0.9328025749289701
+              ],
+              "error": 0.0001373751197298878,
+              "error2": 0.00019441087540012097,
+              "residuo": 0.0010990009578382143
+            },
+            {
+              "k": 15,
+              "x": [
+                0.9328141544954149,
+                1.246242059943176,
+                0.9328141544954149
+              ],
+              "error": 0.00010990009578382143,
+              "error2": 0.00011111347250173173,
+              "residuo": 0.0003181207209070891
+            },
+            {
+              "k": 16,
+              "x": [
+                0.9328459665675057,
+                1.246251323596332,
+                0.9328459665675057
+              ],
+              "error": 3.181207209079773e-05,
+              "error2": 4.593289813644504e-05,
+              "residuo": 0.0002544965767263818
+            }
+          ],
+          "x": [
+            0.9328459665675057,
+            1.246251323596332,
+            0.9328459665675057
+          ],
+          "error": 3.181207209079773e-05,
+          "residuo": 0.0002544965767263818,
+          "avisos": [
+            "El cambio cumple la tolerancia, pero el residuo final es mayor. Revisá la comprobación."
+          ],
+          "diferencia_referencia": 1.7333120085893938e-05,
+          "resta_referencia": [
+            1.0145671983319282e-05,
+            -1.7333120085893938e-05,
+            1.0145671983319282e-05
+          ],
+          "porcentaje_referencia": 0.0013908012524010706
+        },
+        "Gauss-Seidel": {
+          "estado": "convergencia",
+          "iteraciones": 5,
+          "tabla": [
+            {
+              "k": 0,
+              "x": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error": null,
+              "error2": null,
+              "residuo": 14.0
+            },
+            {
+              "k": 1,
+              "x": [
+                1.4,
+                1.2,
+                0.9
+              ],
+              "error": 1.4,
+              "error2": 2.051828452868319,
+              "residuo": 4.5
+            },
+            {
+              "k": 2,
+              "x": [
+                0.95,
+                1.2449999999999999,
+                0.9315000000000001
+              ],
+              "error": 0.44999999999999996,
+              "error2": 0.4533401041161039,
+              "residuo": 0.1664999999999992
+            },
+            {
+              "k": 3,
+              "x": [
+                0.9333500000000001,
+                1.246125,
+                0.9328275000000001
+              ],
+              "error": 0.01664999999999983,
+              "error2": 0.016740680429719535,
+              "residuo": 0.004702500000000498
+            },
+            {
+              "k": 4,
+              "x": [
+                0.93287975,
+                1.246288125,
+                0.9328255875
+              ],
+              "error": 0.0004702500000001164,
+              "error2": 0.0004977433935085163,
+              "residuo": 0.00048746250000064606
+            },
+            {
+              "k": 5,
+              "x": [
+                0.9328310037499999,
+                1.246263178125,
+                0.9328379461875
+              ],
+              "error": 4.8746250000064606e-05,
+              "error2": 5.613626829472721e-05,
+              "residuo": 6.248193750124642e-05
+            }
+          ],
+          "x": [
+            0.9328310037499999,
+            1.246263178125,
+            0.9328379461875
+          ],
+          "error": 4.8746250000064606e-05,
+          "residuo": 6.248193750124642e-05,
+          "avisos": [],
+          "diferencia_referencia": 5.478591417862333e-06,
+          "resta_referencia": [
+            -4.817145522473254e-06,
+            -5.478591417862333e-06,
+            2.1252919776282297e-06
+          ],
+          "porcentaje_referencia": 0.0004395995508943429
+        }
+      },
+      "referencia": [
+        "125/134",
+        "167/134",
+        "125/134"
+      ],
+      "menor": "Gauss-Seidel",
+      "diferencia": 1.4962817505792536e-05,
+      "tolerancia": 0.0001,
+      "maximo": 100,
+      "x0": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "caso": 2,
+    "entrada": {
+      "titulo": "2. Diagonal cero (reordenamiento)",
+      "A": [
+        [
+          0,
+          5,
+          1
+        ],
+        [
+          4,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          6
+        ]
+      ],
+      "b": [
+        13,
+        6,
+        19
+      ],
+      "x0": [
+        0,
+        0,
+        0
+      ],
+      "tolerancia": "0.0001",
+      "maximo": 100,
+      "reordenar": true
+    },
+    "resultado": {
+      "A": [
+        [
+          "0",
+          "5",
+          "1"
+        ],
+        [
+          "4",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "6"
+        ]
+      ],
+      "b": [
+        "13",
+        "6",
+        "19"
+      ],
+      "presentacion": {
+        "matriz_original": "\\left[\\begin{array}{ccc|c}0 & 5 & 1 & 13 \\\\ 4 & 1 & 0 & 6 \\\\ 1 & 0 & 6 & 19\\end{array}\\right]",
+        "matriz_ordenada": "\\left[\\begin{array}{ccc|c}4 & 1 & 0 & 6 \\\\ 0 & 5 & 1 & 13 \\\\ 1 & 0 & 6 & 19\\end{array}\\right]",
+        "pasos_orden": [
+          {
+            "operacion": "F_{1}\\leftrightarrow F_{2}",
+            "matriz": "\\left[\\begin{array}{ccc|c}4 & 1 & 0 & 6 \\\\ 0 & 5 & 1 & 13 \\\\ 1 & 0 & 6 & 19\\end{array}\\right]"
+          }
+        ],
+        "pruebas": [
+          "|a_{11}|=|4|=4>1+0=1",
+          "|a_{22}|=|5|=5>0+1=1",
+          "|a_{33}|=|6|=6>1+0=1"
+        ],
+        "despejes": [
+          "x_{1}=\\frac{6-x_{2}}{4}",
+          "x_{2}=\\frac{13-x_{3}}{5}",
+          "x_{3}=\\frac{19-x_{1}}{6}"
+        ],
+        "formas": [
+          {
+            "metodo": "Jacobi",
+            "T": [
+              [
+                "0",
+                "-1/4",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "-1/5"
+              ],
+              [
+                "-1/6",
+                "0",
+                "0"
+              ]
+            ],
+            "c": [
+              "3/2",
+              "13/5",
+              "19/6"
+            ],
+            "latex": "\\mathbf{x}^{(k+1)}=\\underbrace{\\begin{pmatrix}0&-\\frac{1}{4}&0\\\\0&0&-\\frac{1}{5}\\\\-\\frac{1}{6}&0&0\\end{pmatrix}}_{T}\\mathbf{x}^{(k)}+\\underbrace{\\begin{pmatrix}\\frac{3}{2}\\\\\\frac{13}{5}\\\\\\frac{19}{6}\\end{pmatrix}}_{\\mathbf{c}}"
+          },
+          {
+            "metodo": "Gauss-Seidel",
+            "T": [
+              [
+                "0",
+                "-1/4",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "-1/5"
+              ],
+              [
+                "0",
+                "1/24",
+                "0"
+              ]
+            ],
+            "c": [
+              "3/2",
+              "13/5",
+              "35/12"
+            ],
+            "latex": "\\mathbf{x}^{(k+1)}=\\underbrace{\\begin{pmatrix}0&-\\frac{1}{4}&0\\\\0&0&-\\frac{1}{5}\\\\0&\\frac{1}{24}&0\\end{pmatrix}}_{T}\\mathbf{x}^{(k)}+\\underbrace{\\begin{pmatrix}\\frac{3}{2}\\\\\\frac{13}{5}\\\\\\frac{35}{12}\\end{pmatrix}}_{\\mathbf{c}}"
+          }
+        ],
+        "formulas": [
+          {
+            "titulo": "Gauss-Seidel",
+            "latex": "x_i^{(k)}=\\frac{b_i-\\sum_{j<i}a_{ij}x_j^{(k)}-\\sum_{j>i}a_{ij}x_j^{(k-1)}}{a_{ii}}"
+          },
+          {
+            "titulo": "Jacobi",
+            "latex": "x_i^{(k)}=\\frac{b_i-\\sum_{j\\ne i}a_{ij}x_j^{(k-1)}}{a_{ii}}"
+          },
+          {
+            "titulo": "Norma infinito (criterio de parada)",
+            "latex": "\\|\\Delta\\mathbf{x}^{(k)}\\|_\\infty=\\max_i|x_i^{(k)}-x_i^{(k-1)}|\\leq\\varepsilon"
+          },
+          {
+            "titulo": "Norma euclidiana",
+            "latex": "\\|\\Delta\\mathbf{x}^{(k)}\\|_2=\\sqrt{\\sum_i(x_i^{(k)}-x_i^{(k-1)})^2}"
+          },
+          {
+            "titulo": "Residuo",
+            "latex": "\\|A\\mathbf{x}^{(k)}-\\mathbf{b}\\|_\\infty=\\max_i|\\sum_j a_{ij}x_j^{(k)}-b_i|"
+          }
+        ]
+      },
+      "referencia_metodo": "Gauss",
+      "orden": [
+        2,
+        1,
+        3
+      ],
+      "reordenado": true,
+      "original": {
+        "filas": [
+          {
+            "fila": 1,
+            "origen": 1,
+            "diagonal": "0",
+            "resto": "6",
+            "domina": false
+          },
+          {
+            "fila": 2,
+            "origen": 2,
+            "diagonal": "1",
+            "resto": "4",
+            "domina": false
+          },
+          {
+            "fila": 3,
+            "origen": 3,
+            "diagonal": "6",
+            "resto": "1",
+            "domina": true
+          }
+        ],
+        "dominante": false,
+        "ceros": [
+          1
+        ]
+      },
+      "diagonal": {
+        "filas": [
+          {
+            "fila": 1,
+            "origen": 2,
+            "diagonal": "4",
+            "resto": "1",
+            "domina": true
+          },
+          {
+            "fila": 2,
+            "origen": 1,
+            "diagonal": "5",
+            "resto": "1",
+            "domina": true
+          },
+          {
+            "fila": 3,
+            "origen": 3,
+            "diagonal": "6",
+            "resto": "1",
+            "domina": true
+          }
+        ],
+        "dominante": true,
+        "ceros": []
+      },
+      "resultados": {
+        "Jacobi": {
+          "estado": "convergencia",
+          "iteraciones": 8,
+          "tabla": [
+            {
+              "k": 0,
+              "x": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error": null,
+              "error2": null,
+              "residuo": 19.0
+            },
+            {
+              "k": 1,
+              "x": [
+                1.5,
+                2.6,
+                3.1666666666666665
+              ],
+              "error": 3.1666666666666665,
+              "error2": 4.363230199952528,
+              "residuo": 3.166666666666668
+            },
+            {
+              "k": 2,
+              "x": [
+                0.85,
+                1.9666666666666668,
+                2.9166666666666665
+              ],
+              "error": 0.65,
+              "error2": 0.9413347497628626,
+              "residuo": 0.6499999999999986
+            },
+            {
+              "k": 3,
+              "x": [
+                1.0083333333333333,
+                2.0166666666666666,
+                3.025
+              ],
+              "error": 0.15833333333333333,
+              "error2": 0.19825628755617197,
+              "residuo": 0.15833333333333144
+            },
+            {
+              "k": 4,
+              "x": [
+                0.9958333333333333,
+                1.9949999999999999,
+                2.9986111111111113
+              ],
+              "error": 0.026388888888888573,
+              "error2": 0.036360251666270854,
+              "residuo": 0.026388888888888573
+            },
+            {
+              "k": 5,
+              "x": [
+                1.00125,
+                2.000277777777778,
+                3.0006944444444446
+              ],
+              "error": 0.005416666666666625,
+              "error2": 0.007844456248023901,
+              "residuo": 0.005416666666665293
+            },
+            {
+              "k": 6,
+              "x": [
+                0.9999305555555555,
+                1.999861111111111,
+                2.999791666666667
+              ],
+              "error": 0.0013194444444444287,
+              "error2": 0.0016521357296347262,
+              "residuo": 0.0013194444444444287
+            },
+            {
+              "k": 7,
+              "x": [
+                1.0000347222222223,
+                2.0000416666666667,
+                3.0000115740740743
+              ],
+              "error": 0.00021990740740740478,
+              "error2": 0.0003030020972190107,
+              "residuo": 0.00021990740740740478
+            },
+            {
+              "k": 8,
+              "x": [
+                0.9999895833333333,
+                1.999997685185185,
+                2.9999942129629633
+              ],
+              "error": 4.513888888901807e-05,
+              "error2": 6.537046873369698e-05,
+              "residuo": 4.513888888624251e-05
+            }
+          ],
+          "x": [
+            0.9999895833333333,
+            1.999997685185185,
+            2.9999942129629633
+          ],
+          "error": 4.513888888901807e-05,
+          "residuo": 4.513888888624251e-05,
+          "avisos": [],
+          "diferencia_referencia": 1.0416666666679397e-05,
+          "resta_referencia": [
+            -1.0416666666679397e-05,
+            -2.314814814941002e-06,
+            -5.787037036686371e-06
+          ],
+          "porcentaje_referencia": 0.00034722222222264654
+        },
+        "Gauss-Seidel": {
+          "estado": "convergencia",
+          "iteraciones": 6,
+          "tabla": [
+            {
+              "k": 0,
+              "x": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error": null,
+              "error2": null,
+              "residuo": 19.0
+            },
+            {
+              "k": 1,
+              "x": [
+                1.5,
+                2.6,
+                2.9166666666666665
+              ],
+              "error": 2.9166666666666665,
+              "error2": 4.185324891145781,
+              "residuo": 2.916666666666666
+            },
+            {
+              "k": 2,
+              "x": [
+                0.85,
+                2.0166666666666666,
+                3.025
+              ],
+              "error": 0.65,
+              "error2": 0.8800647072169688,
+              "residuo": 0.5833333333333339
+            },
+            {
+              "k": 3,
+              "x": [
+                0.9958333333333333,
+                1.9949999999999999,
+                3.0006944444444446
+              ],
+              "error": 0.14583333333333337,
+              "error2": 0.14942411313579798,
+              "residuo": 0.024305555555555358
+            },
+            {
+              "k": 4,
+              "x": [
+                1.00125,
+                1.999861111111111,
+                2.999791666666667
+              ],
+              "error": 0.005416666666666625,
+              "error2": 0.007333872560141428,
+              "residuo": 0.004861111111111427
+            },
+            {
+              "k": 5,
+              "x": [
+                1.0000347222222223,
+                2.0000416666666667,
+                2.9999942129629633
+              ],
+              "error": 0.0012152777777776347,
+              "error2": 0.0012452009427982135,
+              "residuo": 0.00020254629629690157
+            },
+            {
+              "k": 6,
+              "x": [
+                0.9999895833333333,
+                2.0000011574074072,
+                3.000001736111111
+              ],
+              "error": 4.513888888901807e-05,
+              "error2": 6.111560466800706e-05,
+              "residuo": 4.050925925902504e-05
+            }
+          ],
+          "x": [
+            0.9999895833333333,
+            2.0000011574074072,
+            3.000001736111111
+          ],
+          "error": 4.513888888901807e-05,
+          "residuo": 4.050925925902504e-05,
+          "avisos": [],
+          "diferencia_referencia": 1.0416666666679397e-05,
+          "resta_referencia": [
+            -1.0416666666679397e-05,
+            1.1574074072484564e-06,
+            1.7361111108726845e-06
+          ],
+          "porcentaje_referencia": 0.00034722222222264654
+        }
+      },
+      "referencia": [
+        "1",
+        "2",
+        "3"
+      ],
+      "menor": "Gauss-Seidel",
+      "diferencia": 7.523148147559056e-06,
+      "tolerancia": 0.0001,
+      "maximo": 100,
+      "x0": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "caso": 3,
+    "entrada": {
+      "titulo": "3. Errores crecientes (sin convergencia observada)",
+      "A": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "b": [
+        3,
+        4
+      ],
+      "x0": [
+        0,
+        0
+      ],
+      "tolerancia": "0.0001",
+      "maximo": 12,
+      "reordenar": false
+    },
+    "resultado": {
+      "A": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "3",
+          "1"
+        ]
+      ],
+      "b": [
+        "3",
+        "4"
+      ],
+      "presentacion": {
+        "matriz_original": "\\left[\\begin{array}{cc|c}1 & 2 & 3 \\\\ 3 & 1 & 4\\end{array}\\right]",
+        "matriz_ordenada": "\\left[\\begin{array}{cc|c}1 & 2 & 3 \\\\ 3 & 1 & 4\\end{array}\\right]",
+        "pasos_orden": [],
+        "pruebas": [
+          "|a_{11}|=|1|=1\\leq2=2",
+          "|a_{22}|=|1|=1\\leq3=3"
+        ],
+        "despejes": [
+          "x_{1}=\\frac{3-2x_{2}}{1}",
+          "x_{2}=\\frac{4-3x_{1}}{1}"
+        ],
+        "formas": [
+          {
+            "metodo": "Jacobi",
+            "T": [
+              [
+                "0",
+                "-2"
+              ],
+              [
+                "-3",
+                "0"
+              ]
+            ],
+            "c": [
+              "3",
+              "4"
+            ],
+            "latex": "\\mathbf{x}^{(k+1)}=\\underbrace{\\begin{pmatrix}0&-2\\\\-3&0\\end{pmatrix}}_{T}\\mathbf{x}^{(k)}+\\underbrace{\\begin{pmatrix}3\\\\4\\end{pmatrix}}_{\\mathbf{c}}"
+          },
+          {
+            "metodo": "Gauss-Seidel",
+            "T": [
+              [
+                "0",
+                "-2"
+              ],
+              [
+                "0",
+                "6"
+              ]
+            ],
+            "c": [
+              "3",
+              "-5"
+            ],
+            "latex": "\\mathbf{x}^{(k+1)}=\\underbrace{\\begin{pmatrix}0&-2\\\\0&6\\end{pmatrix}}_{T}\\mathbf{x}^{(k)}+\\underbrace{\\begin{pmatrix}3\\\\-5\\end{pmatrix}}_{\\mathbf{c}}"
+          }
+        ],
+        "formulas": [
+          {
+            "titulo": "Gauss-Seidel",
+            "latex": "x_i^{(k)}=\\frac{b_i-\\sum_{j<i}a_{ij}x_j^{(k)}-\\sum_{j>i}a_{ij}x_j^{(k-1)}}{a_{ii}}"
+          },
+          {
+            "titulo": "Jacobi",
+            "latex": "x_i^{(k)}=\\frac{b_i-\\sum_{j\\ne i}a_{ij}x_j^{(k-1)}}{a_{ii}}"
+          },
+          {
+            "titulo": "Norma infinito (criterio de parada)",
+            "latex": "\\|\\Delta\\mathbf{x}^{(k)}\\|_\\infty=\\max_i|x_i^{(k)}-x_i^{(k-1)}|\\leq\\varepsilon"
+          },
+          {
+            "titulo": "Norma euclidiana",
+            "latex": "\\|\\Delta\\mathbf{x}^{(k)}\\|_2=\\sqrt{\\sum_i(x_i^{(k)}-x_i^{(k-1)})^2}"
+          },
+          {
+            "titulo": "Residuo",
+            "latex": "\\|A\\mathbf{x}^{(k)}-\\mathbf{b}\\|_\\infty=\\max_i|\\sum_j a_{ij}x_j^{(k)}-b_i|"
+          }
+        ]
+      },
+      "referencia_metodo": "Gauss",
+      "orden": [
+        1,
+        2
+      ],
+      "reordenado": false,
+      "original": {
+        "filas": [
+          {
+            "fila": 1,
+            "origen": 1,
+            "diagonal": "1",
+            "resto": "2",
+            "domina": false
+          },
+          {
+            "fila": 2,
+            "origen": 2,
+            "diagonal": "1",
+            "resto": "3",
+            "domina": false
+          }
+        ],
+        "dominante": false,
+        "ceros": []
+      },
+      "diagonal": {
+        "filas": [
+          {
+            "fila": 1,
+            "origen": 1,
+            "diagonal": "1",
+            "resto": "2",
+            "domina": false
+          },
+          {
+            "fila": 2,
+            "origen": 2,
+            "diagonal": "1",
+            "resto": "3",
+            "domina": false
+          }
+        ],
+        "dominante": false,
+        "ceros": []
+      },
+      "resultados": {
+        "Jacobi": {
+          "estado": "maximo",
+          "iteraciones": 12,
+          "tabla": [
+            {
+              "k": 0,
+              "x": [
+                0.0,
+                0.0
+              ],
+              "error": null,
+              "error2": null,
+              "residuo": 4.0
+            },
+            {
+              "k": 1,
+              "x": [
+                3.0,
+                4.0
+              ],
+              "error": 4.0,
+              "error2": 5.0,
+              "residuo": 9.0
+            },
+            {
+              "k": 2,
+              "x": [
+                -5.0,
+                -5.0
+              ],
+              "error": 9.0,
+              "error2": 12.041594578792296,
+              "residuo": 24.0
+            },
+            {
+              "k": 3,
+              "x": [
+                13.0,
+                19.0
+              ],
+              "error": 24.0,
+              "error2": 30.0,
+              "residuo": 54.0
+            },
+            {
+              "k": 4,
+              "x": [
+                -35.0,
+                -35.0
+              ],
+              "error": 54.0,
+              "error2": 72.24956747275377,
+              "residuo": 144.0
+            },
+            {
+              "k": 5,
+              "x": [
+                73.0,
+                109.0
+              ],
+              "error": 144.0,
+              "error2": 180.0,
+              "residuo": 324.0
+            },
+            {
+              "k": 6,
+              "x": [
+                -215.0,
+                -215.0
+              ],
+              "error": 324.0,
+              "error2": 433.49740483652266,
+              "residuo": 864.0
+            },
+            {
+              "k": 7,
+              "x": [
+                433.0,
+                649.0
+              ],
+              "error": 864.0,
+              "error2": 1080.0,
+              "residuo": 1944.0
+            },
+            {
+              "k": 8,
+              "x": [
+                -1295.0,
+                -1295.0
+              ],
+              "error": 1944.0,
+              "error2": 2600.984429019136,
+              "residuo": 5184.0
+            },
+            {
+              "k": 9,
+              "x": [
+                2593.0,
+                3889.0
+              ],
+              "error": 5184.0,
+              "error2": 6480.0,
+              "residuo": 11664.0
+            },
+            {
+              "k": 10,
+              "x": [
+                -7775.0,
+                -7775.0
+              ],
+              "error": 11664.0,
+              "error2": 15605.906574114815,
+              "residuo": 31104.0
+            },
+            {
+              "k": 11,
+              "x": [
+                15553.0,
+                23329.0
+              ],
+              "error": 31104.0,
+              "error2": 38880.0,
+              "residuo": 69984.0
+            },
+            {
+              "k": 12,
+              "x": [
+                -46655.0,
+                -46655.0
+              ],
+              "error": 69984.0,
+              "error2": 93635.43944468889,
+              "residuo": 186624.0
+            }
+          ],
+          "x": [
+            -46655.0,
+            -46655.0
+          ],
+          "error": 69984.0,
+          "residuo": 186624.0,
+          "avisos": [
+            "El error creció durante cinco o más comparaciones consecutivas. Revisá la gráfica y el residuo.",
+            "Se alcanzó el máximo de iteraciones sin cumplir la tolerancia."
+          ],
+          "diferencia_referencia": null,
+          "resta_referencia": [
+            -46656.0,
+            -46656.0
+          ],
+          "porcentaje_referencia": 4665600.0
+        },
+        "Gauss-Seidel": {
+          "estado": "maximo",
+          "iteraciones": 12,
+          "tabla": [
+            {
+              "k": 0,
+              "x": [
+                0.0,
+                0.0
+              ],
+              "error": null,
+              "error2": null,
+              "residuo": 4.0
+            },
+            {
+              "k": 1,
+              "x": [
+                3.0,
+                -5.0
+              ],
+              "error": 5.0,
+              "error2": 5.830951894845301,
+              "residuo": 10.0
+            },
+            {
+              "k": 2,
+              "x": [
+                13.0,
+                -35.0
+              ],
+              "error": 30.0,
+              "error2": 31.622776601683793,
+              "residuo": 60.0
+            },
+            {
+              "k": 3,
+              "x": [
+                73.0,
+                -215.0
+              ],
+              "error": 180.0,
+              "error2": 189.73665961010275,
+              "residuo": 360.0
+            },
+            {
+              "k": 4,
+              "x": [
+                433.0,
+                -1295.0
+              ],
+              "error": 1080.0,
+              "error2": 1138.4199576606165,
+              "residuo": 2160.0
+            },
+            {
+              "k": 5,
+              "x": [
+                2593.0,
+                -7775.0
+              ],
+              "error": 6480.0,
+              "error2": 6830.519745963699,
+              "residuo": 12960.0
+            },
+            {
+              "k": 6,
+              "x": [
+                15553.0,
+                -46655.0
+              ],
+              "error": 38880.0,
+              "error2": 40983.1184757822,
+              "residuo": 77760.0
+            },
+            {
+              "k": 7,
+              "x": [
+                93313.0,
+                -279935.0
+              ],
+              "error": 233280.0,
+              "error2": 245898.71085469317,
+              "residuo": 466560.0
+            },
+            {
+              "k": 8,
+              "x": [
+                559873.0,
+                -1679615.0
+              ],
+              "error": 1399680.0,
+              "error2": 1475392.265128159,
+              "residuo": 2799360.0
+            },
+            {
+              "k": 9,
+              "x": [
+                3359233.0,
+                -10077695.0
+              ],
+              "error": 8398080.0,
+              "error2": 8852353.590768954,
+              "residuo": 16796160.0
+            },
+            {
+              "k": 10,
+              "x": [
+                20155393.0,
+                -60466175.0
+              ],
+              "error": 50388480.0,
+              "error2": 53114121.54461373,
+              "residuo": 100776960.0
+            },
+            {
+              "k": 11,
+              "x": [
+                120932353.0,
+                -362797055.0
+              ],
+              "error": 302330880.0,
+              "error2": 318684729.2676824,
+              "residuo": 604661760.0
+            },
+            {
+              "k": 12,
+              "x": [
+                725594113.0,
+                -2176782335.0
+              ],
+              "error": 1813985280.0,
+              "error2": 1912108375.6060941,
+              "residuo": 3627970560.0
+            }
+          ],
+          "x": [
+            725594113.0,
+            -2176782335.0
+          ],
+          "error": 1813985280.0,
+          "residuo": 3627970560.0,
+          "avisos": [
+            "El error creció durante cinco o más comparaciones consecutivas. Revisá la gráfica y el residuo.",
+            "Se alcanzó el máximo de iteraciones sin cumplir la tolerancia."
+          ],
+          "diferencia_referencia": null,
+          "resta_referencia": [
+            725594112.0,
+            -2176782336.0
+          ],
+          "porcentaje_referencia": 217678233600.0
+        }
+      },
+      "referencia": [
+        "1",
+        "1"
+      ],
+      "menor": null,
+      "diferencia": 2176735680.0,
+      "tolerancia": 0.0001,
+      "maximo": 12,
+      "x0": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+]
