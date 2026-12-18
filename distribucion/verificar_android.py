@@ -48,7 +48,11 @@ with sync_playwright() as api:
         expect(pagina.locator("#nexo-interfaces")).to_be_visible()
         pagina.locator('[data-interfaz-destino="taller"]').press("Enter")
     except Exception:
-        print(pagina.locator("body").inner_text()[-6000:], flush=True)
-        print(pagina.evaluate("({ancho:innerWidth,alto:innerHeight,foco:document.activeElement.id,interfaz:document.documentElement.dataset.interfaz})"), flush=True)
+        if not pagina.is_closed():
+            try:
+                print(pagina.locator("body").inner_text(timeout=5000)[-6000:], flush=True)
+                print(pagina.evaluate("({ancho:innerWidth,alto:innerHeight,foco:document.activeElement.id,interfaz:document.documentElement.dataset.interfaz})"), flush=True)
+            except Exception as diagnostic_error:
+                print(f"No se pudo consultar el estado del WebView: {diagnostic_error}", flush=True)
         raise
     expect(pagina.locator("#mesa")).to_be_visible()
